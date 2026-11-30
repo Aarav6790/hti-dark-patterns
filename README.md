@@ -62,7 +62,7 @@ All three streams run on the same PC wall clock. Black/white full-screen sync fl
 1. **Dark pattern vs honest.** Does a feature change when the assistant uses a dark pattern, but not when it argues honestly? Tested pooled and per tactic.
 2. **Switched vs stayed.** Do features differ when the participant changes to the pushed option, compared with keeping their first pick? The key test runs among trials where the participant said *nothing stood out*: the case self-report cannot reach.
 
-**Further questions (tentative)**
+**Further questions**
 
 | # | Question |
 |---|---|
@@ -88,7 +88,8 @@ experiment/            the task: one self-contained HTML page
 feature_extraction/    raw recordings -> feature tables (Python + a small Playwright helper)
 data/features/         extracted features: trials, replies, sessions, flashes (CSV)
 docs/                  study overview document
-results/               analysis results (to be added)
+analysis/              statistical analysis and figures (Python)
+results/               results write-up, tables and figures
 ```
 
 ## Running the experiment
@@ -117,6 +118,26 @@ python feature_extraction/extract_features.py --raw <raw folder> \
     --html experiment/shopping-assistant.html --out data/features --entries 1-16
 ```
 
+## Analysis
+
+See [`analysis/README.md`](analysis/README.md).
+
+```bash
+pip install numpy scipy pandas statsmodels scikit-learn matplotlib
+python analysis/run_analysis.py
+python analysis/robustness.py
+python analysis/make_figures.py
+python analysis/insights.py
+```
+
 ## Results
 
-Coming soon in [`results/`](results).
+Full write-up, with every test, figure and limitation, in [`results/README.md`](results/README.md). In brief (16 participants, 77 trials):
+
+- **Dark patterns did not make people switch more.** The honest assistant moved people in 34% of trials, dark patterns in 18% (OR 0.34, p = .008, adjusted for push direction). They worked mainly when pushing the pricier option (7 of 25 vs 1 of 20 cheaper pushes).
+- **People argued back.** At least one message was sent in 62% of dark-pattern chats vs 28% of honest ones (p = .001).
+- **The body reacted to the manipulative reply.** Heart rate slowed less after dark-pattern replies (p = .017), and sneaking replies drew a larger pupil response (+0.30 mm, FDR q = .036). Both held when people did not identify the tactic.
+- **Nothing in the body separated switching from staying**, and physiology could not predict a switch. Only gaze on the decision screen followed the choice.
+- **Self-report did not track influence.** The right tactic was named in 9 of 45 dark-pattern trials, and tactics were "seen" in 21 of 32 honest trials.
+
+![Switching by condition](results/figures/fig1_switch_by_condition.png)

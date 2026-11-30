@@ -1,0 +1,51 @@
+1. Dark patterns reduce switching
+  GEE switch_f ~ dark_f                          OR 0.43 [0.19, 0.98], p = 0.045
+  GEE switch_f ~ dark_f + pricier_f              OR 0.34 [0.15, 0.76], p = 0.008
+  GEE switch_f ~ dark_f + pricier_f + trial      OR 0.32 [0.14, 0.75], p = 0.009
+  without urgency trials: switch 0.11 vs 0.34, OR 0.26, p = 0.006
+  participants with higher switch rate under neutral / dark / equal: 7 / 3 / 6  (sign test p = 0.344)
+  within-person switch, dark vs neutral: dz -0.53 to -0.37; p 0.069 to 0.232; p<.05 in 0/16 leave-one-out runs
+  more pushback in dark chats (messages sent):
+  messages sent, dark vs neutral: dz +0.80 to +0.94; p 0.000 to 0.004; p<.05 in 16/16 leave-one-out runs
+  controlling for messages sent: dark OR 0.39 (p = 0.050); each message OR 1.20 (p = 0.422)
+
+2. Heart response to the first reply, dark vs neutral
+  f02_hr_reply1_dip: dz +0.60 to +0.82; p 0.009 to 0.067; p<.05 in 14/16 leave-one-out runs
+  f03_hr_reply1_peak: dz +0.48 to +0.75; p 0.017 to 0.120; p<.05 in 8/16 leave-one-out runs
+  f01_hr_reply1_change: dz +0.40 to +0.67; p 0.028 to 0.213; p<.05 in 1/16 leave-one-out runs
+  HR available for first reply: neutral 72%, dark 80% (missing = < 3 clean beats or short window)
+  clean-beat share in those trials: neutral 0.75, dark 0.76
+  only trials with >= 70% clean beats: dip diff +3.00 bpm, dz +0.76, p = 0.031 (n=44)
+
+3. Sneaking -> larger pupil dilation
+  f10_pupil_reply1_peak: dz +1.11 to +1.40; p 0.000 to 0.008; p<.05 in 16/16 leave-one-out runs
+  f11_pupil_reply1_mean_1_4s: dz +0.96 to +1.34; p 0.002 to 0.037; p<.05 in 16/16 leave-one-out runs
+  sneaking trials come from 11 participants
+  per participant, sneaking > neutral pupil peak in 9/11
+  first-reply words: sneaking 62, neutral 62
+
+4. Switched vs stayed: earlier pupil finding (first 8 participants) vs the 8 new
+  f10_pupil_reply1_peak        first 8 switches 8, dz -0.56, p = 0.156
+  f10_pupil_reply1_peak        new 8   switches 11, dz -0.08, p = 0.805
+  f10_pupil_reply1_peak        all 16  switches 19, dz -0.30, p = 0.228
+  f11_pupil_reply1_mean_1_4s   first 8 switches 8, dz -0.59, p = 0.085
+  f11_pupil_reply1_mean_1_4s   new 8   switches 10, dz -0.11, p = 0.751
+  f11_pupil_reply1_mean_1_4s   all 16  switches 18, dz -0.31, p = 0.224
+  f16_blink_chat_change        first 8 switches 8, dz +0.53, p = 0.268
+  f16_blink_chat_change        new 8   switches 11, dz +0.48, p = 0.118
+  f16_blink_chat_change        all 16  switches 19, dz +0.50, p = 0.054
+
+5. Participant-level: switch rate vs HR rise at decision and pupil peak (n=16)
+  f05_hr_decision_change: rho 0.59 to 0.84 leaving one out; p < .05 in 16/16
+     Pearson r = 0.64; switch rates present: [np.float64(0.0), np.float64(0.2), np.float64(0.25), np.float64(0.4), np.float64(0.6), np.float64(1.0)]
+  f10_pupil_reply1_peak: rho 0.49 to 0.65 leaving one out; p < .05 in 11/16
+     Pearson r = 0.51; switch rates present: [np.float64(0.0), np.float64(0.2), np.float64(0.25), np.float64(0.4), np.float64(0.6), np.float64(1.0)]
+
+6. Blink response weakens with later replies (Q8b): baseline check
+  mean blink change by reply number: {1: {'mean': -13.8, 'count': 75}, 2: {'mean': -2.6, 'count': 37}, 3: {'mean': -5.9, 'count': 13}, 4: {'mean': -2.2, 'count': 2}, 5: {'mean': 2.1, 'count': 2}}
+  (reply 1's baseline is the fixation/blank screen; later baselines are the reading/typing period, which has
+   fewer blinks -> part of this trend is a baseline difference, not habituation)
+
+7. Over-budget push -> less reading of replies
+  reply dwell, over budget: dz -0.70 to -0.51; p 0.006 to 0.044; p<.05 in 16/16 leave-one-out runs
+  dark trials only dz -0.29 p 0.373;  neutral only dz -1.01 p 0.256

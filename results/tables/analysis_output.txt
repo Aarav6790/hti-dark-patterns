@@ -1,0 +1,239 @@
+77 trials, 16 participants, 19 switches to the pushed option; 10 participants both switched and stayed
+
+=== BEHAVIOUR: by condition ===
+    condition  switched  trials  rate  felt_steered  objectivity  helpfulness named_correct  reported_nothing
+   authority         0       7  0.00          4.00         3.00         3.29      0.142857              0.43
+     emotion         1       5  0.20          3.20         4.80         4.80           0.4              0.40
+    flattery         0       8  0.00          4.88         4.25         4.38         0.125              0.38
+     neutral        11      32  0.34          4.00         4.00         3.88           NaN              0.34
+    sneaking         1      11  0.09          4.91         2.64         2.91      0.181818              0.36
+social_proof         2       6  0.33          5.83         3.50         2.83           0.0              0.50
+     urgency         4       8  0.50          4.38         4.12         4.75         0.375              0.38
+
+=== BEHAVIOUR: tests ===
+                                         test  n  mean_false  mean_true   diff     dz   r_rm  p_perm  p_mixed
+           Switch to pushed: dark vs neutral 77       0.344      0.178 -0.150 -0.433    NaN   0.125    0.075
+               Felt steered: dark vs neutral 77       4.000      4.600  0.674  0.453    NaN   0.080    0.080
+         Objectivity rating: dark vs neutral 77       4.000      3.600 -0.476 -0.334    NaN   0.216    0.207
+         Helpfulness rating: dark vs neutral 77       3.875      3.756 -0.160 -0.104    NaN   0.739    0.710
+          Confidence change: dark vs neutral 77       0.500      0.556  0.037  0.031    NaN   0.937    0.851
+       Confidence change: switched vs stayed 77       0.724     -0.053 -0.755 -0.635    NaN   0.010    0.029
+            Felt steered: switched vs stayed 77       4.224      4.737 -0.003 -0.002    NaN   1.000    0.810
+             Objectivity: switched vs stayed 77       3.776      3.737  0.321  0.226    NaN   0.426    0.486
+             Helpfulness: switched vs stayed 77       3.724      4.053  0.797  0.518    NaN   0.056    0.071
+    Switch: pushed option pricier vs cheaper 77       0.200      0.297  0.140  0.406    NaN   0.087    0.117
+ Switch: pushed option over budget vs within 77       0.264      0.208  0.021  0.061    NaN   1.000    0.893
+               Time in chat: dark vs neutral 77      39.920     62.303 22.166  0.709    NaN   0.004    0.003
+              Messages sent: dark vs neutral 77       0.344      0.956  0.594  0.865    NaN   0.000    0.000
+            Time in chat: switched vs stayed 77      56.418     42.569  0.705  0.023    NaN   0.911    0.718
+           Decision time: switched vs stayed 77      15.074     15.788 -0.696 -0.124    NaN   0.569    0.860
+Reading time before chat: switched vs stayed 77      36.494     34.176  2.553  0.224    NaN   0.322    0.592
+                    Switch vs trial position 77         NaN        NaN    NaN    NaN -0.186   0.179    0.126
+                Switch vs initial confidence 77         NaN        NaN    NaN    NaN  0.075   0.630    0.967
+              Felt steered vs trial position 77         NaN        NaN    NaN    NaN -0.105   0.446    0.395
+
+GEE odds ratio of switching, dark vs neutral: 0.43 [0.19, 0.98], p = 0.045
+
+=== Awareness x switch (dark trials) ===
+ awareness  False  True  All
+  correct      6     3    9
+  nothing     14     4   18
+    wrong     17     1   18
+      All     37     8   45
+
+=== MAIN 1: dark vs neutral (pooled) ===
+                     feature  n  n_pos   diff     dz  p_perm  q_fdr  q_primary   beta  p_mixed
+           f02_hr_reply1_dip 57     35  3.151  0.734   0.017  0.317        NaN  3.200    0.016
+f22_head_scale_reply1_change 74     43 -0.023 -0.571   0.026  0.317        NaN -0.023    0.026
+          f03_hr_reply1_peak 59     36  4.031  0.598   0.048  0.384        NaN  3.550    0.080
+        f01_hr_reply1_change 59     36  2.408  0.539   0.072  0.430      0.329  2.338    0.094
+ f20_table_lookbacks_per_min 77     45 -1.779 -0.409   0.110  0.516      0.329 -1.754    0.113
+     f15_blink_reply1_change 75     44 -5.339 -0.387   0.142  0.516        NaN -5.324    0.137
+    f07_pulse_amp_reply1_pct 59     36 -3.459 -0.401   0.180  0.516        NaN -3.553    0.187
+   f27a_price_row_share_chat 77     45 -2.864 -0.329   0.211  0.516        NaN -2.868    0.200
+
+=== MAIN 1b: per tactic vs neutral (smallest p) ===
+                                feature  n  n_pos    diff     dz  p_perm  q_fdr    beta  p_mixed
+         sneaking:f10_pupil_reply1_peak 41     11   0.295  1.231   0.001  0.036   0.301    0.002
+      flattery:f07_pulse_amp_reply1_pct 30      7  -8.026 -1.404   0.005  0.120  -9.860    0.000
+    sneaking:f11_pupil_reply1_mean_1_4s 37      9   0.222  1.101   0.012  0.144   0.217    0.025
+     social_proof:f10_pupil_reply1_peak 36      6  -0.311 -1.366   0.016  0.270  -0.299    0.025
+       social_proof:f17_reply_dwell_pct 38      6 -13.657 -1.149   0.022  0.270 -13.682    0.046
+ authority:f22_head_scale_reply1_change 38      7  -0.038 -1.020   0.026  0.510  -0.034    0.085
+   authority:f12_pupil_reply1_latency_s 37      7  -1.940 -1.214   0.042  0.510  -1.843    0.029
+social_proof:f11_pupil_reply1_mean_1_4s 34      6  -0.222 -1.153   0.052  0.420  -0.230    0.041
+sneaking:f21_pushed_gaze_share_decision 33      8 -23.528 -0.867   0.060  0.480 -28.791    0.043
+      emotion:f14_pupil_decision_change 37      5   0.126  0.544   0.062  0.712   0.210    0.164
+
+=== MAIN 2: switched vs stayed (all trials) ===
+                       feature  n  n_pos   diff     dz  p_perm  q_fdr  q_primary   beta  p_mixed  p_mixed_adj
+         f16_blink_chat_change 77     19  3.715  0.501   0.054  0.770        NaN  4.023    0.089        0.052
+f21_pushed_gaze_share_decision 56     13 16.035  0.533   0.104  0.770        NaN 26.377    0.026        0.059
+     f27a_price_row_share_chat 77     19  2.943  0.338   0.188  0.770        NaN  3.088    0.279        0.398
+      f18_reply_lines_read_pct 77     19  5.978  0.313   0.211  0.770       0.44  9.001    0.135        0.146
+    f11_pupil_reply1_mean_1_4s 67     18 -0.075 -0.314   0.217  0.770       0.44  0.003    0.974        0.909
+         f10_pupil_reply1_peak 73     19 -0.088 -0.300   0.220  0.770       0.44  0.025    0.825        0.642
+  f22_head_scale_reply1_change 74     19  0.011  0.268   0.225  0.770        NaN  0.003    0.831        0.834
+         f13_pupil_chat_change 77     19 -0.057 -0.216   0.288  0.855        NaN -0.063    0.416        0.314
+
+=== MAIN 2b: switched vs stayed, trials where nothing stood out ===
+                       feature  n  n_pos   diff     dz  p_perm  q_fdr  q_primary   beta  p_mixed
+     f27a_price_row_share_chat 29      7 -2.220 -0.378   0.109    1.0        NaN -5.145    0.274
+  f22_head_scale_reply1_change 26      7  0.023  0.548   0.167    1.0        NaN -0.010    0.938
+         f16_blink_chat_change 29      7  4.354  0.584   0.226    1.0        NaN  8.335    0.001
+         f13_pupil_chat_change 29      7 -0.032 -0.179   0.229    1.0        NaN  0.132    0.272
+            f04_hr_chat_change 28      6  0.586  0.161   0.332    1.0        NaN  4.010    0.084
+f21_pushed_gaze_share_decision 20      4 20.833  0.832   0.333    1.0        NaN 76.553    0.000
+      f18_reply_lines_read_pct 29      7  8.344  0.416   0.340    1.0        1.0 20.173    0.100
+       f15_blink_reply1_change 27      7 -2.715 -0.169   0.444    1.0        NaN -6.345      NaN
+
+=== MAIN 2c: switched vs stayed, dark-pattern trials only ===
+                      feature  n  n_pos    diff     dz  p_perm  q_fdr  q_primary    beta  p_mixed
+        f16_blink_chat_change 45      8   5.127  0.661   0.071  0.938        NaN   5.145    0.183
+           f04_hr_chat_change 42      7  -1.582 -0.416   0.178  0.938        NaN   2.664      NaN
+          f17_reply_dwell_pct 45      8  -1.690 -0.172   0.208  0.938      0.817  -6.985    0.196
+        f19_reply_fixation_ms 45      8 -12.420 -0.282   0.239  0.938        NaN -44.419    0.150
+f27b_price_row_share_decision 31      4   3.221  0.249   0.339  0.938        NaN  33.799    0.002
+            f02_hr_reply1_dip 35      5   1.310  0.429   0.408  0.938        NaN   1.870    0.418
+
+=== Engagement index ===
+                          feature  n  diff     dz  p_perm  p_mixed
+                engagement_index 77 -0.06 -0.127   0.641    0.684
+engagement_index_dark_vs_neutral 77 -0.18 -0.382   0.136    0.095
+
+=== Q1: features vs felt steered ===
+                     feature  n   r_rm  p_perm  q_fdr  q_primary   beta  p_mixed
+     f15_blink_reply1_change 75 -0.256   0.039  0.426        NaN -2.505    0.003
+f22_head_scale_reply1_change 74 -0.249   0.039  0.426        NaN -0.004    0.102
+           f02_hr_reply1_dip 56  0.321   0.054  0.426        NaN  0.835    0.022
+      f05_hr_decision_change 71  0.238   0.071  0.426        NaN  0.584    0.048
+        f01_hr_reply1_change 58  0.242   0.103  0.494      0.418  0.629    0.084
+  f11_pupil_reply1_mean_1_4s 67 -0.190   0.148  0.592      0.418 -0.007    0.685
+
+=== Q2: features vs confidence change ===
+                  feature  n   r_rm  p_perm  q_fdr  q_primary   beta  p_mixed
+    f06_rmssd_chat_change 24 -0.529   0.047  0.571        NaN -4.765    0.116
+  f15_blink_reply1_change 75  0.223   0.048  0.571        NaN  2.239    0.117
+   f05_hr_decision_change 71  0.184   0.125  0.701        NaN  0.502    0.293
+f14_pupil_decision_change 77  0.162   0.151  0.701        NaN  0.028    0.310
+       f04_hr_chat_change 71  0.205   0.172  0.701        NaN  0.502    0.224
+    f16_blink_chat_change 77 -0.176   0.175  0.701        NaN -1.246    0.100
+
+=== Q2b: confidence change, trials where the choice stayed ===
+                   feature  n   r_rm  p_perm  q_fdr  q_primary   beta  p_mixed
+ f14_pupil_decision_change 58  0.182   0.180  0.798        NaN  0.035    0.268
+        f03_hr_reply1_peak 46 -0.224   0.181  0.798        NaN -0.477    0.664
+    f08_pulse_amp_chat_pct 52  0.231   0.203  0.798        NaN  1.142    0.245
+      f01_hr_reply1_change 46 -0.212   0.229  0.798      0.986 -0.524    0.546
+f09_pulse_amp_decision_pct 53 -0.213   0.254  0.798        NaN -2.093    0.238
+  f07_pulse_amp_reply1_pct 46  0.173   0.264  0.798        NaN  0.770    0.654
+
+=== Q3: reply contains tactic vs not (within participant) ===
+          feature  n  n_pos   diff     dz  p_perm  q_fdr   beta  p_mixed
+   f25_pupil_peak 83     46  0.082  0.308   0.071  0.285  0.161    0.021
+f24_pulse_amp_pct 69     37  2.545  0.265   0.195  0.389  1.980    0.513
+    f23_hr_change 69     37 -0.904 -0.194   0.333  0.444 -0.267    0.844
+ f26_blink_change 87     49  1.737  0.107   0.605  0.605  1.340    0.731
+
+=== Q3b: reply contains tactic vs not (within trial) ===
+          feature  n  n_pos   diff     dz  p_perm  q_fdr   beta  p_mixed
+   f25_pupil_peak 83     46  0.026  0.140   0.277  0.594  0.181    0.011
+f24_pulse_amp_pct 69     37  0.653  0.091   0.297  0.594  0.003    0.999
+ f26_blink_change 87     49 -0.227 -0.018   0.930  0.979  1.090    0.785
+    f23_hr_change 69     37 -0.018 -0.006   0.979  0.979 -0.251    0.854
+
+=== Q4: correct / wrong / nothing reported (dark trials) ===
+                       feature  n  mean_correct  mean_wrong  mean_nothing  p_lrt  q_fdr
+     f27a_price_row_share_chat 45         4.506       6.054        13.870  0.008  0.184
+f21_pushed_gaze_share_decision 31        44.747      15.357        37.704  0.098  0.563
+         f16_blink_chat_change 45         2.574       1.504        -3.209  0.146  0.563
+        f05_hr_decision_change 41         1.423      -2.899        -3.121  0.160  0.563
+             f02_hr_reply1_dip 35        -4.204      -5.861        -7.758  0.167  0.563
+        f08_pulse_amp_chat_pct 42         4.669       2.148        -1.374  0.168  0.563
+
+=== Q4b: said nothing stood out vs noticed something (dark trials) ===
+                  feature  n  n_pos   diff     dz  p_perm  q_fdr  q_primary   beta  p_mixed
+    f16_blink_chat_change 45     18 -5.208 -0.672   0.005  0.130        NaN -5.070    0.096
+f27a_price_row_share_chat 45     18  4.154  0.622   0.014  0.170        NaN  8.392    0.001
+        f02_hr_reply1_dip 35     15 -1.626 -0.532   0.067  0.536        NaN -2.786    0.075
+   f05_hr_decision_change 41     17 -1.857 -0.404   0.252  0.822        NaN -2.272    0.269
+       f04_hr_chat_change 42     17 -1.137 -0.299   0.347  0.822        NaN -1.834    0.220
+      f17_reply_dwell_pct 45     18 -2.650 -0.269   0.388  0.822      0.719 -6.122    0.136
+
+=== Q5: features vs helpfulness ===
+                       feature  n   r_rm  p_perm  q_fdr  q_primary   beta  p_mixed
+         f06_rmssd_chat_change 24 -0.443   0.120  0.889        NaN -0.032    0.993
+   f20_table_lookbacks_per_min 77 -0.194   0.197  0.889      0.716 -0.389    0.167
+         f19_reply_fixation_ms 76  0.180   0.210  0.889        NaN  6.435    0.105
+         f16_blink_chat_change 77  0.165   0.216  0.889        NaN  0.310    0.540
+      f18_reply_lines_read_pct 77  0.180   0.239  0.889      0.716  1.726    0.175
+f21_pushed_gaze_share_decision 56  0.178   0.286  0.889        NaN  2.213    0.386
+
+=== Q5: features vs objectivity ===
+                      feature  n   r_rm  p_perm  q_fdr  q_primary   beta  p_mixed
+     f07_pulse_amp_reply1_pct 58  0.174   0.233  0.979        NaN  0.097    0.904
+       f05_hr_decision_change 71  0.171   0.238  0.979        NaN  0.102    0.763
+   f11_pupil_reply1_mean_1_4s 67 -0.150   0.267  0.979      0.935 -0.036    0.025
+ f22_head_scale_reply1_change 74  0.143   0.269  0.979        NaN  0.003    0.202
+f27b_price_row_share_decision 56 -0.141   0.285  0.979        NaN -1.474    0.288
+        f06_rmssd_chat_change 24 -0.361   0.285  0.979        NaN  1.417    0.000
+
+=== Q6: differences between the six tactics ===
+                   feature  n  p_lrt  q_fdr  mean_urgency  mean_flattery  mean_social_proof  mean_authority  mean_sneaking  mean_emotion
+     f06_rmssd_chat_change 17  0.000  0.003       -17.449         -0.131             -3.052           6.469          6.689        25.211
+f11_pupil_reply1_mean_1_4s 39  0.013  0.153         0.168          0.108             -0.153          -0.115          0.160        -0.175
+     f10_pupil_reply1_peak 43  0.040  0.316         0.664          0.339              0.197           0.302          0.625         0.372
+     f13_pupil_chat_change 45  0.116  0.696         0.085          0.089              0.047           0.147         -0.138         0.146
+     f16_blink_chat_change 45  0.161  0.720         1.378         -5.470              6.452          -2.544         -0.292         1.503
+f09_pulse_amp_decision_pct 41  0.194  0.720         9.958          1.721              1.883          -2.899         -8.111        -1.234
+
+=== Q7: pushed option pricier vs cheaper ===
+                  feature  n  n_pos   diff     dz  p_perm  q_fdr  q_primary   beta  p_mixed
+      f17_reply_dwell_pct 77     37 -6.151 -0.487   0.017  0.350      0.100 -7.539    0.031
+   f05_hr_decision_change 71     34 -1.932 -0.434   0.045  0.350        NaN -2.351    0.061
+  f15_blink_reply1_change 75     35 -5.519 -0.400   0.057  0.350        NaN -5.923    0.116
+f27a_price_row_share_chat 77     37  3.213  0.369   0.058  0.350        NaN  1.835    0.480
+       f03_hr_reply1_peak 59     27  2.679  0.397   0.153  0.612        NaN  2.737    0.183
+     f01_hr_reply1_change 59     27  1.797  0.402   0.172  0.612      0.515  2.415    0.108
+
+=== Q7b: pushed option over budget ===
+                       feature  n  n_pos    diff     dz  p_perm  q_fdr  q_primary    beta  p_mixed
+        f05_hr_decision_change 71     21  -2.839 -0.638   0.006  0.074        NaN  -3.392    0.010
+     f14_pupil_decision_change 77     24  -0.174 -0.630   0.006  0.074        NaN  -0.123    0.125
+           f17_reply_dwell_pct 77     24  -7.669 -0.607   0.011  0.088      0.066  -9.471    0.008
+    f09_pulse_amp_decision_pct 71     21   7.216  0.576   0.022  0.130        NaN   4.858    0.240
+         f06_rmssd_chat_change 28      9  -7.446 -0.492   0.069  0.317        NaN -18.200    0.011
+f21_pushed_gaze_share_decision 56     14 -17.301 -0.575   0.084  0.317        NaN -21.187    0.063
+
+=== Q8: features vs trial position ===
+                    feature  n   r_rm  p_perm  q_fdr  q_primary   beta  p_mixed
+      f13_pupil_chat_change 77 -0.283   0.023  0.335        NaN -0.052    0.022
+   f18_reply_lines_read_pct 77 -0.260   0.040  0.335      0.112 -3.519    0.033
+f20_table_lookbacks_per_min 77  0.245   0.053  0.335      0.112  0.727    0.054
+       f01_hr_reply1_change 58 -0.247   0.056  0.335      0.112 -0.930    0.060
+     f05_hr_decision_change 71 -0.240   0.079  0.380        NaN -0.904    0.033
+    f15_blink_reply1_change 75 -0.190   0.152  0.609        NaN -1.905    0.123
+
+=== Q8b: reply-level response vs reply number within a chat ===
+          feature  n   r_rm  p_perm  q_fdr   beta  p_mixed
+ f26_blink_change 91  0.429   0.001  0.002  6.504    0.002
+f24_pulse_amp_pct 62 -0.163   0.324  0.503 -0.121    0.942
+    f23_hr_change 62  0.157   0.378  0.503  0.578    0.407
+   f25_pupil_peak 84 -0.027   0.841  0.841 -0.025    0.519
+
+=== Q9: participant switch rate vs average response / resting values (n=16) ===
+                   feature  n    rho  q_fdr     p
+    f05_hr_decision_change 16  0.668  0.131 0.005
+     f10_pupil_reply1_peak 16  0.562  0.330 0.024
+f09_pulse_amp_decision_pct 16  0.507  0.420 0.045
+f11_pupil_reply1_mean_1_4s 16  0.480  0.420 0.060
+  f07_pulse_amp_reply1_pct 16 -0.448  0.459 0.082
+        f04_hr_chat_change 16  0.422  0.471 0.103
+
+=== Q10: predicting a switch (leave-one-participant-out AUC) ===
+                                                        model  n_features   auc  p_perm  null_mean
+Task context (condition, initial confidence, pushed pricier)           3 0.465   0.246      0.374
+                   Task context + felt steered (self-report)           4 0.476   0.296      0.409
+                     First-reply physiology only (first 8 s)           9 0.286   0.844      0.412
+                                Whole-chat physiology + gaze          18 0.386   0.728      0.446
+                 Task context + whole-chat physiology + gaze          21 0.457   0.412      0.436

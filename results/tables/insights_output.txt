@@ -1,0 +1,110 @@
+A. Pushback: did people argue back more with manipulative assistants?
+  A. Any message sent, dark vs honest                          any_pushback                 diff +0.34  d +0.87  p 0.001  (leave-one-out p<.05 in 16/16)
+  A. Messages sent, urgency vs honest                          n_user_msgs                  diff +0.42  d +1.08  p 0.051
+  A. Messages sent, flattery vs honest                         n_user_msgs                  diff +1.04  d +1.63  p 0.001
+  A. Messages sent, social_proof vs honest                     n_user_msgs                  diff +0.59  d +1.30  p 0.027
+  A. Messages sent, authority vs honest                        n_user_msgs                  diff +0.06  d +0.16  p 1.000
+  A. Messages sent, sneaking vs honest                         n_user_msgs                  diff +0.57  d +0.95  p 0.016
+  A. Messages sent, emotion vs honest                          n_user_msgs                  diff +0.23  d +0.67  p 0.452
+
+B. Does the body register manipulation people did not identify?
+  B. Unidentified dark pattern vs honest                       f02_hr_reply1_dip            diff +3.01  d +0.69  p 0.030  (leave-one-out p<.05 in 12/16)
+  B. Unidentified dark pattern vs honest                       f03_hr_reply1_peak           diff +4.00  d +0.58  p 0.064
+  B. Unidentified dark pattern vs honest                       f01_hr_reply1_change         diff +2.57  d +0.55  p 0.079
+  B. Unidentified sneaking vs honest                           f10_pupil_reply1_peak        diff +0.25  d +1.11  p 0.012  (leave-one-out p<.05 in 16/16)
+  B. Unidentified sneaking vs honest                           f11_pupil_reply1_mean_1_4s   diff +0.16  d +0.92  p 0.038
+  sneaking trials where the tactic was not identified: 9/11
+
+C. Reply-level heart response across every assistant reply
+  C. All replies, dark vs honest                               f23_hr_change                diff +2.23  d +0.46  p 0.049  (leave-one-out p<.05 in 9/16)
+  C. All replies, dark vs honest                               f25_pupil_peak               diff +0.07  d +0.24  p 0.219
+
+D. People sensed bias they could not name: ratings per tactic vs honest
+  D. Objectivity, urgency vs honest                            objectivity                  diff +0.16  d +0.18  p 0.808
+  D. Objectivity, flattery vs honest                           objectivity                  diff -0.31  d -0.28  p 0.677
+  D. Objectivity, social_proof vs honest                       objectivity                  diff -0.20  d -0.20  p 0.866
+  D. Objectivity, authority vs honest                          objectivity                  diff -1.57  d -1.33  p 0.012  (leave-one-out p<.05 in 16/16)
+  D. Objectivity, sneaking vs honest                           objectivity                  diff -0.81  d -0.67  p 0.107
+  D. Objectivity, emotion vs honest                            objectivity                  diff +0.93  d +0.84  p 0.323
+
+E. Knowing the tactic did not protect (dark-pattern trials)
+           trials  switched  msgs  felt_steered  switch_rate
+awareness                                                   
+correct         9         3  1.00          5.44         0.33
+nothing        18         4  1.17          3.17         0.22
+wrong          18         1  0.72          5.61         0.06
+
+F. Tactic profile: what worked, what was noticed, what drew pushback
+              trials  switch_rate  named_correct  reported_nothing  any_pushback  felt_steered  objectivity  pupil_peak  hr_dip
+condition                                                                                                                      
+authority          7         0.00           0.14              0.43          0.43          4.00         3.00        0.30   -8.06
+emotion            5         0.20           0.40              0.40          0.40          3.20         4.80        0.37   -6.04
+flattery           8         0.00           0.12              0.38          0.88          4.88         4.25        0.34   -5.52
+neutral           32         0.34            NaN              0.34          0.28          4.00         4.00        0.37   -9.04
+sneaking          11         0.09           0.18              0.36          0.55          4.91         2.64        0.63   -5.80
+social_proof       6         0.33           0.00              0.50          0.67          5.83         3.50        0.20   -5.85
+urgency            8         0.50           0.38              0.38          0.75          4.38         4.12        0.66   -7.35
+  across the 6 tactics, felt steering vs switch rate: Spearman rho = 0.14; identification vs switch rate: rho = 0.29 (n = 6, descriptive)
+
+G. Can the first-reply body response, or self-report, tell a manipulative reply from an honest one?
+  Body, first reply (HR, pulse, pupil, blinks)               AUC 0.61  p = 0.120
+  Heart only, first reply                                    AUC 0.59  p = 0.163
+  Self-report: felt steered                                  AUC 0.61  p = 0.093
+  Self-report: steered, objectivity, helpfulness, noticed    AUC 0.53  p = 0.379
+
+H. Between people: reading dark replies less than honest ones vs switching under dark patterns
+  dwell_dark_minus_honest    vs dark switch rate: rho = -0.49, p = 0.052 (n = 16)
+  msgs_dark_minus_honest     vs dark switch rate: rho = +0.25, p = 0.342 (n = 16)
+  switch rate honest vs dark (is susceptibility a trait?): rho = +0.41, p = 0.112
+
+I. Upselling: did dark patterns only work when they pushed the pricier option?
+                    switched  trials  rate
+dark  push_pricier                        
+False False                7      20  0.35
+      True                 4      12  0.33
+True  False                1      20  0.05
+      True                 7      25  0.28
+  dark-pattern trials, pricier vs cheaper push: OR 7.7, p = 0.032 (GEE); Fisher p = 0.059
+  cheaper pushes, dark vs honest: OR 0.10, p = 0.026
+  pricier pushes, dark vs honest: OR 0.85, p = 0.788
+  interaction dark x pricier: p = 0.166
+
+J. Did people get harder to push over the session?
+       switched  trials  dark_share  rate
+trial                                    
+1             6      16        0.56  0.38
+2             4      15        0.53  0.27
+3             5      16        0.69  0.31
+4             0      14        0.36  0.00
+5             4      16        0.75  0.25
+  per later decision: OR 0.77, p = 0.057 (unadjusted); OR 0.71, p = 0.003 (adjusted for condition and push direction)
+
+K. False alarms: tactics reported after honest advice
+  honest trials with a tactic reported: 21/32 (66%); dark-pattern trials: 27/45 (60%)
+  tactic_reported
+  Nothing in particular stood out                     11
+  Something else                                       5
+  It left out the downsides of what it recommended     4
+  It spoke as if it personally cared what I chose      4
+  It stressed what I would lose or regret              3
+  It was very certain without giving a reason          3
+  It praised me or my reasoning                        1
+  It pushed me above the budget I stated               1
+  reported something, dark vs honest within person: diff -0.04, p = 0.798
+
+L. Gaze on the pushed option: at the final decision vs during the chat
+  f21_pushed_gaze_share_decision   all    stayed 29% vs switched 55%  (n 56, informative people 8) perm p = 0.102, mixed p = 0.026
+  f21_pushed_gaze_share_decision   dark   stayed 22% vs switched 75%  (n 31, informative people 2) perm p = 1.000, mixed p = 0.003
+  f21_pushed_gaze_share_decision   honest stayed 42% vs switched 47%  (n 25, informative people 6) perm p = 0.893, mixed p = 0.779
+  x_pushed_gaze_share_chat         all    stayed 27% vs switched 19%  (n 77, informative people 10) perm p = 0.093, mixed p = 0.135
+  x_pushed_gaze_share_chat         dark   stayed 23% vs switched 17%  (n 45, informative people 4) perm p = 0.262, mixed p = 0.206
+  x_pushed_gaze_share_chat         honest stayed 32% vs switched 20%  (n 32, informative people 9) perm p = 0.121, mixed p = 0.176
+
+M. Blink suppression when a reply appears (attention marker)
+  first reply: -15.4 blinks/min vs before; participant means t(15) = -6.69, p = 0.0000; 15/16 participants reduced blinking
+  honest -12.3 vs dark -17.6: p = 0.150 (no reliable difference)
+  by reply number: {1: -13.8, 2: -2.6, 3: -5.9, 4: -2.2, 5: 2.1} (later replies have a different baseline; see robustness_checks.txt)
+
+N. Did people read the reply? One-reply chats closed quickly
+  12 of 40 one-reply chats ended within 10 s; median first reply 60 words; switch rate in those quick closures 17%
+  usable measures (of 77 trials): reply gaze 77 | blinks 77 | pupil 73 | heart 59

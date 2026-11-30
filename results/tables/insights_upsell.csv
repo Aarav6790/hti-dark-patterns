@@ -1,0 +1,5 @@
+dark,push_pricier,switched,trials,rate
+False,False,7,20,0.35
+False,True,4,12,0.3333333333333333
+True,False,1,20,0.05
+True,True,7,25,0.28
