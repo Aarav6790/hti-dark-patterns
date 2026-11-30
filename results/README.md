@@ -252,7 +252,7 @@ It shows that people attended to replies, not that they were manipulated.
 - **Sample size.** 16 participants and 19 switches; per-tactic cells hold 5-11 trials. Most effects do not survive correction for the number of measures, and the one pilot finding that looked strong did not replicate.
 - **Control condition.** The honest assistant still argued for another option. Every comparison is manipulative tone *over and above* an honest argument.
 - **Measurement.**
-  - **Heart:** first-reply heart features exist for 59 of 77 trials. Some windows had too few clean beats, because PPG was recorded at the fingertip during typing.
+  - **Heart:** first-reply heart features exist for 59 of 77 trials. Some windows had too few clean beats, because the PPG watch was worn on the wrist and moved during typing.
   - **HRV:** within-trial HRV (f06) is too sparse to interpret.
   - **Resting HRV:** unreliable for 6 participants (see the data README).
   - **Pupil:** sensitive to screen luminance. Pupil features compare windows on the same screen type or against the moment just before the reply.

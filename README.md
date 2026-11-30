@@ -49,7 +49,7 @@ Each participant gets 2 neutral trials and 3 different dark patterns drawn at ra
 
 ### Sensors and synchronisation
 
-- **PPG** (MAXREFDES280 / MAX86171, 100 Hz, fingertip): pulse, so heart rate, heart-rate variability and pulse amplitude, plus a 3-axis accelerometer for hand motion.
+- **PPG** (MAXREFDES280 / MAX86171, 100 Hz, worn on the wrist as a watch): pulse, so heart rate, heart-rate variability and pulse amplitude, plus a 3-axis accelerometer for wrist motion.
 - **Eye tracker** (Gazepoint GP3, ~60 Hz, screen-based): gaze position, pupil diameter and blinks.
 - **Task log:** the experiment page timestamps every event (scenario shown, choice, each assistant reply, decision) and records the on-screen rectangles of the options table, the chat box and each reply, so gaze can be mapped to what was on screen.
 
@@ -87,7 +87,7 @@ All three streams run on the same PC wall clock. Black/white full-screen sync fl
 experiment/            the task: one self-contained HTML page
 feature_extraction/    raw recordings -> feature tables (Python + a small Playwright helper)
 data/features/         extracted features: trials, replies, sessions, flashes (CSV)
-docs/                  study overview document
+docs/                  study overview document and endterm presentation (PDF)
 analysis/              statistical analysis and figures (Python)
 results/               results write-up, tables and figures
 ```
@@ -132,7 +132,7 @@ python analysis/insights.py
 
 ## Results
 
-Full write-up, with every test, figure and limitation, in [`results/README.md`](results/README.md). In brief (16 participants, 77 trials):
+Full write-up, with every test, figure and limitation, in [`results/README.md`](results/README.md). Endterm slides: [`docs/Endterm_Presentation.pdf`](docs/Endterm_Presentation.pdf). In brief (16 participants, 77 trials):
 
 - **Dark patterns did not make people switch more.** The honest assistant moved people in 34% of trials, dark patterns in 18% (OR 0.34, p = .008, adjusted for push direction). They worked mainly when pushing the pricier option (7 of 25 vs 1 of 20 cheaper pushes).
 - **People argued back.** At least one message was sent in 62% of dark-pattern chats vs 28% of honest ones (p = .001).
