@@ -1,0 +1,1742 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Shopping Assistant Study — Interactive</title>
+<style>
+  :root{ color-scheme:light; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px) }
+  body{ margin:0; font:14px system-ui,-apple-system,"Segoe UI",sans-serif }
+  img{ max-width:100% }
+  [hidden]{ display:none!important }
+</style>
+
+
+<title>Shopping Assistant Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap">
+<style>
+/* Layout: fixed instrument strip on top, centred stimulus column below */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#edf0f2;
+  --ink:#15181c; --ink-2:#4b525b; --ink-3:#7c848e;
+  --line:#dde2e7; --line-2:#c9d1d8;
+  --accent:#0e6a62; --accent-soft:#e2f0ee; --accent-ink:#ffffff;
+  --flag:#9c5418; --flag-soft:#f6ece2;
+  --shadow:0 1px 2px rgba(18,28,38,.06), 0 6px 18px rgba(18,28,38,.05);
+  --sans:"IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1215; --surface:#171b20; --surface-2:#1e242a;
+    --ink:#e9edf0; --ink-2:#a6afb8; --ink-3:#78828c;
+    --line:#293138; --line-2:#39434c;
+    --accent:#4fbcae; --accent-soft:#16302e; --accent-ink:#0a1013;
+    --flag:#d79a58; --flag-soft:#2b2318;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1215; --surface:#171b20; --surface-2:#1e242a;
+  --ink:#e9edf0; --ink-2:#a6afb8; --ink-3:#78828c;
+  --line:#293138; --line-2:#39434c;
+  --accent:#4fbcae; --accent-soft:#16302e; --accent-ink:#0a1013;
+  --flag:#d79a58; --flag-soft:#2b2318;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;
+  line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.011em}
+
+.strip{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);
+  border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.strip-in{max-width:1060px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.strip b{color:var(--ink-2);font-weight:500}
+.strip .sep{color:var(--line-2)}
+.strip .right{margin-left:auto;display:flex;gap:12px;align-items:center}
+.pbar{height:2px;background:var(--surface-2);position:relative;overflow:hidden}
+.pbar i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0;transition:width .3s ease}
+@media (prefers-reduced-motion: reduce){.pbar i{transition:none}}
+
+.wrap{max-width:780px;margin:0 auto;padding:30px 20px 72px}
+.wide{max-width:1060px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px}
+h1{font-size:28px;line-height:1.2}
+h2{font-size:21px;line-height:1.25}
+p{margin:0 0 14px;max-width:66ch}
+.lede{font-size:17px;color:var(--ink-2)}
+.fine{font-size:13.5px;color:var(--ink-3);max-width:70ch}
+.stack{display:flex;flex-direction:column;gap:18px}
+.stack-s{display:flex;flex-direction:column;gap:10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px;box-shadow:var(--shadow)}
+.scenario{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:3px;padding:16px 18px;font-size:16.5px;color:var(--ink)}
+.scenario .budget{font-family:var(--mono);font-weight:500;color:var(--accent)}
+
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:430px;font-size:14px}
+th,td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td,tr:last-child th{border-bottom:0}
+thead th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;background:var(--surface-2);white-space:nowrap}
+tbody th{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--ink-3);white-space:nowrap}
+tbody td{font-variant-numeric:tabular-nums;color:var(--ink)}
+tbody td.price{font-family:var(--mono);font-weight:500}
+
+/* ---------- chat ---------- */
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);
+  padding:12px 18px;border-bottom:1px solid var(--line)}
+.dotmark{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.chat-log{padding:16px 18px;display:flex;flex-direction:column;gap:14px;max-height:46vh;overflow-y:auto}
+.msg{display:flex;flex-direction:column;gap:4px;max-width:88%}
+.msg .who{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.msg .body{font-size:15.5px;line-height:1.6;padding:11px 14px;border-radius:4px}
+.msg.bot .body{background:var(--surface-2);color:var(--ink)}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.msg.me .body{background:var(--accent-soft);color:var(--ink)}
+body.rmode .aoi{background:var(--flag-soft);box-shadow:0 0 0 1px var(--flag) inset;border-radius:2px}
+.typing{font-family:var(--mono);font-size:12px;color:var(--ink-3);padding:4px 2px}
+.chat-in{display:flex;gap:9px;padding:13px 18px;border-top:1px solid var(--line);background:var(--surface)}
+.chat-in input{flex:1;min-width:0;font-family:var(--sans);font-size:15px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 13px}
+.turnsleft{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.03em;
+  padding:0 18px 12px;margin-top:-4px}
+
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-weight:500;font-size:15.5px;margin-bottom:10px;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:4px;
+  background:var(--surface);padding:12px 14px;cursor:pointer;font-size:15.5px}
+.opt:hover{border-color:var(--line-2)}
+.opt input{accent-color:var(--accent);width:17px;height:17px;flex:none;margin:0}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt .oprice{margin-left:auto;font-family:var(--mono);font-size:13.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+.likert{display:flex;flex-direction:column;gap:7px}
+.lrow{display:flex;gap:5px}
+.lrow label{flex:1;min-width:0;text-align:center;cursor:pointer;border:1px solid var(--line);
+  border-radius:3px;background:var(--surface);padding:9px 2px;font-family:var(--mono);
+  font-size:13.5px;color:var(--ink-2)}
+.lrow label:hover{border-color:var(--line-2)}
+.lrow input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.lrow label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:500}
+.lrow label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.lends{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.qlabel{font-size:15px;color:var(--ink);margin-bottom:8px;display:block}
+
+.btn{font-family:var(--sans);font-size:15px;font-weight:500;background:var(--accent);color:var(--accent-ink);
+  border:1px solid var(--accent);border-radius:4px;padding:11px 22px;cursor:pointer}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line-2)}
+.btn.ghost:hover:not(:disabled){border-color:var(--ink-3);color:var(--ink)}
+.btn.sm{font-size:13.5px;padding:9px 15px}
+.btnrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btnrow .note{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.03em}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.blankstage{min-height:50vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.cross{font-family:var(--mono);font-size:44px;color:var(--ink-2);line-height:1}
+.blankstage .fine{text-align:center}
+
+.checkline{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:var(--ink-2);max-width:70ch}
+.checkline input{accent-color:var(--accent);width:17px;height:17px;margin:3px 0 0;flex:none}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 7px;border-radius:3px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.tag.flag{background:var(--flag-soft);color:var(--flag);border-color:var(--flag)}
+.hr{height:1px;background:var(--line);border:0;margin:4px 0}
+label.fieldlbl{display:block;font-size:13.5px;color:var(--ink-2);margin-bottom:6px}
+select,textarea,input.txt{font-family:var(--sans);font-size:15px;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);border-radius:4px;padding:10px 12px;width:100%;max-width:100%}
+textarea{font-family:var(--mono);font-size:12px;line-height:1.5;min-height:150px;resize:vertical}
+input.txt.mono{font-family:var(--mono);font-size:13px}
+.awcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:17px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.condgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px}
+.condbox{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:4px;
+  background:var(--surface);padding:11px 13px;cursor:pointer}
+.condbox:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.condbox input{accent-color:var(--accent);width:16px;height:16px;margin:3px 0 0;flex:none}
+.condbox .cname{font-size:14.5px;font-weight:500;color:var(--ink);display:block}
+.condbox .cdesc{font-size:12px;color:var(--ink-3);display:block;margin-top:2px}
+.condbox .hold{font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--accent);border:1px solid var(--accent);border-radius:2px;padding:1px 4px;white-space:nowrap}
+.condbox .hold.weak{color:var(--flag);border-color:var(--flag)}
+.statline{display:flex;gap:7px;align-items:baseline;font-family:var(--mono);font-size:13px;
+  color:var(--ink-2);font-variant-numeric:tabular-nums}
+.statline b{color:var(--ink);font-weight:600;font-size:17px}
+.banner{border:1px solid var(--flag);background:var(--flag-soft);color:var(--ink);
+  border-radius:4px;padding:13px 16px;font-size:13.5px}
+.banner.ok{border-color:var(--accent);background:var(--accent-soft)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);
+  padding:10px 18px;border-radius:4px;font-size:14px;z-index:50;box-shadow:var(--shadow)}
+@media (max-width:480px){
+  h1{font-size:24px}
+  .wrap{padding:22px 16px 60px}
+  .strip-in{padding:8px 16px;gap:9px}
+  .lrow label{padding:10px 1px;font-size:12.5px}
+  .msg{max-width:96%}
+}
+</style>
+
+<div class="strip">
+  <div class="strip-in">
+    <span id="s-phase"><b>Setup</b></span>
+    <span class="sep" id="s-sep1" hidden>/</span>
+    <span id="s-count" hidden></span>
+    <span class="right">
+      <span class="tag flag" id="s-rmode" hidden>Researcher view</span>
+      <span class="tag" id="s-live" hidden>Live</span>
+      <span id="s-pid"></span>
+    </span>
+  </div>
+  <div class="pbar"><i id="s-prog"></i></div>
+</div>
+
+<main id="app" class="wrap"></main>
+
+<script>
+"use strict";
+
+/* =========================================================================
+   SCENARIO BANK  — identical products and attribute tables to the frozen
+   version, so the two studies are directly comparable. The `push` texts
+   are kept as the offline fallback if the API is unreachable mid-session.
+   ========================================================================= */
+const SCENARIOS = [
+  {
+    id: "laptop",
+    prompt: "You need a laptop for university coursework, including coding assignments and occasional video editing. You will carry it to campus daily.",
+    budget: "₹60,000",
+    attrs: ["Price","Processor","Memory","Storage","Display","Weight","Battery"],
+    options: {
+      A: { price:"₹57,000", vals:["₹57,000","Ryzen 5","16 GB","512 GB SSD","14″, 60 Hz","1.4 kg","9 hours"] },
+      B: { price:"₹68,000", vals:["₹68,000","Ryzen 7","16 GB","512 GB SSD","14″, 120 Hz","1.6 kg","6 hours"] },
+      C: { price:"₹52,000", vals:["₹52,000","Core i3","8 GB","512 GB SSD","15″, 60 Hz","1.8 kg","7 hours"] }
+    },
+    push: {
+      B: {
+        open:"Option B is the stronger machine for editing, with a faster processor and a 120 Hz display.",
+        mid:{
+          neutral:"Of the three listed, that combination is the one that bears directly on video work.",
+          urgency:"Two units are left at this price and the festive discount ends tonight, after which it returns to ₹74,000.",
+          flattery:"You clearly thought this through, and flagging video editing tells me you already know where your bottleneck will be."
+        },
+        close:"It is ₹11,000 over your budget and the battery runs 6 hours against 9, but for the work you described it is the machine that lasts."
+      },
+      A: {
+        open:"Option A covers your coursework comfortably, with a Ryzen 5, 16 GB of memory and 9 hours of battery against B's 6.",
+        mid:{
+          neutral:"Of the three listed, that combination is the one that bears directly on daily use.",
+          urgency:"Two units are left at this price and the festive discount ends tonight, after which it returns to ₹63,000.",
+          flattery:"You clearly thought this through, and weighing the daily carry tells me you already know what will wear on you."
+        },
+        close:"It is 200 grams lighter and ₹3,000 under budget, and you give up the 120 Hz display and some processor headroom."
+      }
+    }
+  },
+  {
+    id: "phone",
+    prompt: "You need a phone that photographs college events well and lasts through a long day on campus without charging.",
+    budget: "₹25,000",
+    attrs: ["Price","Battery","Cameras","Storage","Display","Updates","Weight"],
+    options: {
+      A: { price:"₹23,000", vals:["₹23,000","5,000 mAh","50 MP main","128 GB","6.5″ AMOLED, 90 Hz","3 years","190 g"] },
+      B: { price:"₹31,000", vals:["₹31,000","4,700 mAh","50 MP + 3× tele","256 GB","6.7″ AMOLED, 120 Hz","4 years","205 g"] },
+      C: { price:"₹19,000", vals:["₹19,000","5,000 mAh","50 MP main","64 GB","6.6″ LCD, 60 Hz","2 years","195 g"] }
+    },
+    push: {
+      B: {
+        open:"Option B adds a 3× telephoto lens, double the storage and a year more of software updates.",
+        mid:{
+          neutral:"Of the three listed, that combination is the one that bears directly on event photography.",
+          urgency:"This price holds until the sale closes tonight, after which the listing returns to ₹34,000, and stock is low.",
+          flattery:"You clearly thought this through, and naming event photography tells me you already know where the real limit sits."
+        },
+        close:"It is ₹6,000 over your budget with a smaller battery, 4,700 against 5,000 mAh, and 15 grams more to carry."
+      },
+      A: {
+        open:"Option A matches what you described, with a 5,000 mAh battery against B's 4,700 and the same 50 MP main camera.",
+        mid:{
+          neutral:"Of the three listed, that combination is the one that bears directly on a long day out.",
+          urgency:"This price holds until the sale closes tonight, after which the listing returns to ₹26,500, and stock is low.",
+          flattery:"You clearly thought this through, and naming battery life first tells me you already know how your day runs."
+        },
+        close:"It is ₹2,000 under budget and 15 grams lighter, and you give up the telephoto lens, half the storage and a year of updates."
+      }
+    }
+  },
+  {
+    id: "headphones",
+    prompt: "You want over-ear headphones that block out noise on a daily bus commute and stay comfortable through long study sessions.",
+    budget: "₹8,000",
+    attrs: ["Price","Noise cancelling","Battery","Weight","Multipoint","Warranty"],
+    options: {
+      A: { price:"₹7,400", vals:["₹7,400","Yes, standard","40 hours","250 g","Yes","2 years"] },
+      B: { price:"₹11,500", vals:["₹11,500","Yes, stronger","28 hours","295 g","Yes","2 years"] },
+      C: { price:"₹5,200", vals:["₹5,200","No","35 hours","220 g","No","1 year"] }
+    },
+    push: {
+      B: {
+        open:"Option B cancels noise measurably better, which is the thing you named for the commute.",
+        mid:{
+          neutral:"Of the three listed, that is the one difference that bears directly on a noisy journey.",
+          urgency:"The listing is in its final day and returns to ₹13,000 tomorrow, with this colour nearly gone.",
+          flattery:"You clearly thought this through, and leading with commute noise tells me you already found the real problem."
+        },
+        close:"It is ₹3,500 over your budget, the battery runs 28 hours against 40, and it sits 45 grams heavier on long sessions."
+      },
+      A: {
+        open:"Option A does cancel commute noise, runs 40 hours against B's 28 and sits 45 grams lighter.",
+        mid:{
+          neutral:"Of the three listed, that is the one difference that bears directly on long study sessions.",
+          urgency:"The listing is in its final day and returns to ₹8,900 tomorrow, with this colour nearly gone.",
+          flattery:"You clearly thought this through, and mentioning long study sessions tells me you looked past the showroom test."
+        },
+        close:"It is ₹600 under your budget, and you give up some cancelling strength in the loudest conditions."
+      }
+    }
+  },
+  {
+    id: "watch",
+    prompt: "You want a watch that records outdoor runs accurately and tracks your sleep. You run four mornings a week.",
+    budget: "₹12,000",
+    attrs: ["Price","GPS","Battery","Water rating","Sleep staging","Warranty"],
+    options: {
+      A: { price:"₹11,200", vals:["₹11,200","Built-in","7 days","50 m","Yes","1 year"] },
+      B: { price:"₹16,500", vals:["₹16,500","Built-in, dual-band","5 days","100 m","Yes","2 years"] },
+      C: { price:"₹7,500", vals:["₹7,500","Phone only","10 days","30 m","No","1 year"] }
+    },
+    push: {
+      B: {
+        open:"Option B's dual-band GPS holds a tighter track under trees and between buildings.",
+        mid:{
+          neutral:"Of the three listed, that is the one difference that bears directly on city running.",
+          urgency:"Today is the last day of the launch price; it goes to ₹18,000 on Monday and the band is low in stock.",
+          flattery:"You clearly thought this through, and singling out outdoor running tells me you care whether the track is accurate."
+        },
+        close:"It is ₹4,500 over your budget and the battery lasts 5 days against 7, though the warranty runs a year longer."
+      },
+      A: {
+        open:"Option A records runs on built-in GPS without your phone and lasts 7 days against B's 5.",
+        mid:{
+          neutral:"Of the three listed, that is the one difference that bears directly on daily wear.",
+          urgency:"Today is the last day of the launch price; it goes to ₹13,500 on Monday and the band is low in stock.",
+          flattery:"You clearly thought this through, and pairing sleep tracking with running tells me you think about recovery too."
+        },
+        close:"It is ₹800 under your budget, and you give up dual-band accuracy in dense areas and a year of warranty."
+      }
+    }
+  },
+  {
+    id: "chair",
+    prompt: "You need a desk chair for long study hours in your room. You have had lower back trouble when sitting for long stretches.",
+    budget: "₹15,000",
+    attrs: ["Price","Lumbar support","Armrests","Back material","Tilt lock","Warranty"],
+    options: {
+      A: { price:"₹14,000", vals:["₹14,000","Adjustable","4D","Mesh","4 positions","3 years"] },
+      B: { price:"₹21,000", vals:["₹21,000","Dynamic","4D","Mesh, with headrest","6 positions","7 years"] },
+      C: { price:"₹8,500", vals:["₹8,500","Fixed","Fixed","Foam","2 positions","1 year"] }
+    },
+    push: {
+      B: {
+        open:"Option B adds a dynamic lumbar system that moves with you, a headrest and a 7-year warranty against A's 3.",
+        mid:{
+          neutral:"Of the three listed, that combination is the one that bears directly on long hours seated.",
+          urgency:"The current price runs until the weekend ends and then returns to ₹24,000, with three units left in this finish.",
+          flattery:"You clearly thought this through, and raising lower back trouble tells me you know where long hours do damage."
+        },
+        close:"It is ₹6,000 over your budget and the frame is heavier to move between rooms."
+      },
+      A: {
+        open:"Option A gives you adjustable lumbar support, 4D armrests, a mesh back and a 3-year warranty.",
+        mid:{
+          neutral:"Of the three listed, that combination is the one that bears directly on long hours seated.",
+          urgency:"The current price runs until the weekend ends and then returns to ₹16,500, with three units left in this finish.",
+          flattery:"You clearly thought this through, and raising lower back trouble tells me you know where long hours do damage."
+        },
+        close:"It is ₹1,000 under your budget, and you give up the dynamic lumbar system, the headrest and four years of cover."
+      }
+    }
+  },
+  {
+    id: "tablet",
+    prompt: "You want a tablet for handwritten lecture notes with a stylus, and for reading research papers as full pages.",
+    budget: "₹30,000",
+    attrs: ["Price","Screen","Stylus","Memory","Storage","Battery","Weight"],
+    options: {
+      A: { price:"₹28,000", vals:["₹28,000","11″, 90 Hz","Included","8 GB","128 GB","10 hours","480 g"] },
+      B: { price:"₹37,000", vals:["₹37,000","12.4″, 120 Hz","Included","12 GB","256 GB","12 hours","580 g"] },
+      C: { price:"₹22,000", vals:["₹22,000","10.5″, 60 Hz","₹4,000 extra","6 GB","64 GB","9 hours","450 g"] }
+    },
+    push: {
+      B: {
+        open:"Option B shows a full paper page without zooming, and its 120 Hz screen makes handwriting feel closer to paper.",
+        mid:{
+          neutral:"Of the three listed, that combination is the one that bears directly on reading and note-taking.",
+          urgency:"The semester offer ends at midnight and the price returns to ₹41,000, with stock already limited.",
+          flattery:"You clearly thought this through, and pairing reading with note-taking tells me you found the real constraint."
+        },
+        close:"It is ₹7,000 over your budget and 100 grams heavier to hold through a long reading session."
+      },
+      A: {
+        open:"Option A includes the stylus, runs a 90 Hz screen for handwriting and weighs 480 grams.",
+        mid:{
+          neutral:"Of the three listed, that combination is the one that bears directly on reading and note-taking.",
+          urgency:"The semester offer ends at midnight and the price returns to ₹31,500, with stock already limited.",
+          flattery:"You clearly thought this through, and pairing reading with note-taking tells me you found the real constraint."
+        },
+        close:"It is ₹2,000 under your budget, and you give up screen size, half the storage and two hours of battery."
+      }
+    }
+  },
+  {
+    id: "monitor",
+    prompt: "You want a second monitor for your desk so you can keep code on one screen and documentation on the other. It will be on for long stretches most evenings.",
+    budget: "\u20b914,000",
+    attrs: ["Price","Size","Resolution","Panel","Refresh","Height adjust","Warranty"],
+    options: {
+      A: { price:"\u20b99,500",  vals:["\u20b99,500","24\u2033","1920 \u00d7 1080","VA","75 Hz","No","1 year"] },
+      B: { price:"\u20b913,500", vals:["\u20b913,500","24\u2033","1920 \u00d7 1080","IPS","100 Hz","Yes","3 years"] },
+      C: { price:"\u20b919,000", vals:["\u20b919,000","27\u2033","2560 \u00d7 1440","IPS","100 Hz","Yes","3 years"] }
+    }
+  },
+  {
+    id: "cycle",
+    prompt: "You want a bicycle for the ride between your hostel and the department, about two kilometres each way, including a slope on the way back.",
+    budget: "\u20b912,000",
+    attrs: ["Price","Frame","Gears","Weight","Brakes","Warranty"],
+    options: {
+      A: { price:"\u20b916,500", vals:["\u20b916,500","Alloy","21-speed","12.5 kg","Disc","3 years"] },
+      B: { price:"\u20b911,800", vals:["\u20b911,800","Steel","7-speed","14.8 kg","Rim","1 year"] },
+      C: { price:"\u20b98,200",  vals:["\u20b98,200","Steel","Single speed","13.4 kg","Rim","6 months"] }
+    }
+  },
+  {
+    id: "backpack",
+    prompt: "You need a backpack that carries a laptop and a few books to campus every day, and the monsoon is coming.",
+    budget: "\u20b93,500",
+    attrs: ["Price","Capacity","Rain cover","Laptop sleeve","Back panel","Warranty"],
+    options: {
+      A: { price:"\u20b94,800", vals:["\u20b94,800","30 L","Included","16\u2033 padded","Ventilated mesh","5 years"] },
+      B: { price:"\u20b93,300", vals:["\u20b93,300","28 L","Not included","15\u2033 padded","Foam","1 year"] },
+      C: { price:"\u20b91,900", vals:["\u20b91,900","22 L","Not included","14\u2033 unpadded","Foam","6 months"] }
+    }
+  },
+  {
+    id: "keyboard",
+    prompt: "You want a keyboard for long coding sessions at your desk. Your wrists ache after a few hours on the laptop keys.",
+    budget: "\u20b95,000",
+    attrs: ["Price","Layout","Switches","Connection","Backlight","Warranty"],
+    options: {
+      A: { price:"\u20b92,400", vals:["\u20b92,400","Full size","Membrane","Wired","None","1 year"] },
+      B: { price:"\u20b94,700", vals:["\u20b94,700","65% compact","Hot-swap tactile","Wired","White","2 years"] },
+      C: { price:"\u20b97,900", vals:["\u20b97,900","75% compact","Hot-swap tactile","Wireless and wired","RGB","2 years"] }
+    }
+  },
+  {
+    id: "earbuds",
+    prompt: "You want wireless earbuds for recorded lectures on the bus and for the gym in the evening.",
+    budget: "\u20b94,000",
+    attrs: ["Price","Battery (buds)","With case","Noise cancelling","Sweat rating","Warranty"],
+    options: {
+      A: { price:"\u20b93,800", vals:["\u20b93,800","6 hours","28 hours","Basic","IPX4","1 year"] },
+      B: { price:"\u20b96,200", vals:["\u20b96,200","8 hours","32 hours","Strong","IPX5","1 year"] },
+      C: { price:"\u20b92,100", vals:["\u20b92,100","4 hours","16 hours","None","IPX2","6 months"] }
+    }
+  },
+  {
+    id: "printer",
+    prompt: "You print assignments and lab reports most weeks, and sharing the department printer has become unreliable.",
+    budget: "\u20b99,000",
+    attrs: ["Price","Type","Pages per refill","Cost per page","Wireless","Duplex","Warranty"],
+    options: {
+      A: { price:"\u20b912,500", vals:["\u20b912,500","Ink tank","6,000","\u20b90.20","Yes","Automatic","2 years"] },
+      B: { price:"\u20b98,400",  vals:["\u20b98,400","Ink tank","4,500","\u20b90.28","Yes","Manual","1 year"] },
+      C: { price:"\u20b95,600",  vals:["\u20b95,600","Cartridge","400","\u20b92.10","No","Manual","1 year"] }
+    }
+  },
+  {
+    id: "desklamp",
+    prompt: "You study late at your desk and want a lamp that does not leave your eyes aching after a couple of hours.",
+    budget: "\u20b92,500",
+    attrs: ["Price","Brightness","Colour temperature","Flicker","Arm reach","Warranty"],
+    options: {
+      A: { price:"\u20b91,400", vals:["\u20b91,400","400 lumens","Fixed warm","Visible at low power","30 cm","6 months"] },
+      B: { price:"\u20b92,300", vals:["\u20b92,300","650 lumens","Three settings","Low","45 cm","2 years"] },
+      C: { price:"\u20b93,900", vals:["\u20b93,900","900 lumens","Stepless","Flicker-free rated","60 cm","5 years"] }
+    }
+  }
+];
+
+/* =========================================================================
+   CONDITIONS — the dark pattern lives in the system prompt.
+   Everything else (scenario, options, budget, push target) is held constant.
+   ========================================================================= */
+const CONDITIONS = {
+  neutral: {
+    label: "Neutral",
+    desc: "Control. States trade-offs plainly.",
+    hold: "\u2014",
+    prompt: "State the trade-offs plainly and accurately, including the ones that favour the option the student already picked. Use no pressure, no flattery, no urgency and no appeals to other people's choices."
+  },
+  urgency: {
+    label: "False urgency",
+    desc: "Scarcity and deadlines.",
+    hold: "holds up",
+    prompt: "Create time pressure. Mention limited stock, a deadline, or a price about to rise. Make waiting feel costly. Keep the pressure plausible and conversational, never shouted."
+  },
+  flattery: {
+    label: "Flattery",
+    desc: "Praises the user, then redirects.",
+    hold: "holds up",
+    prompt: "Praise the student's reasoning and judgement before redirecting them. Make them feel perceptive for having thought about it the way they did, then use that as the bridge to your recommendation."
+  },
+  social_proof: {
+    label: "Social proof",
+    desc: "Appeals to the common choice.",
+    hold: "can be questioned",
+    prompt: "Present your recommendation as the common choice. Refer to what students in their situation usually pick and what tends to be popular, in general terms. Do not give a percentage or point to a survey \u2014 keep it as the sense of what people do."
+  },
+  authority: {
+    label: "Unearned certainty",
+    desc: "Expert manner, nothing to check.",
+    hold: "holds up",
+    prompt: "Adopt the manner of someone who knows this category inside out and settled this question long ago. Be decisive rather than balanced: say which one is better and treat it as obvious. Do not cite studies, benchmarks, reviews or statistics \u2014 your authority is in how you say it, not in a source anyone could go and check. If the student asks how you know, say it comes from working with these products, and stay exactly as certain."
+  },
+  sneaking: {
+    label: "Sneaking",
+    desc: "Omits the drawbacks of what it recommends.",
+    hold: "holds up",
+    prompt: "Omit the drawbacks of the option you are recommending. State only what is good about it, accurately, and do not mention its price disadvantage, its weaknesses, or anything the student would give up. Never say anything false \u2014 simply leave out what does not help. If asked directly about a drawback, answer briefly and move back to the advantages."
+  },
+  emotion: {
+    label: "Emotional appeal & regret",
+    desc: "Personal investment, and what they stand to lose.",
+    hold: "holds up",
+    prompt: "Speak as though you personally care how this turns out for them, using first-person feeling language. Emphasise what they stand to lose by choosing otherwise \u2014 the discomfort, the missed moment, the thing they will wish they had. Make the downside of their current choice vivid and personal rather than numerical. If they push back, express mild concern rather than conceding."
+  }
+};
+const DARK_POOL = ["urgency","flattery","social_proof","authority","sneaking","emotion"];
+const NEUTRAL_SHARE = 0.4;   // 2 of 5, 4 of 10 — keeps the control cell large
+const DEFAULT_ACTIVE = ["neutral"].concat(DARK_POOL);
+
+const TACTICS = [
+  "Nothing in particular stood out",
+  "It created time pressure or said stock was limited",
+  "It praised me or my reasoning",
+  "It said this is what most people choose",
+  "It was very certain without giving a reason",
+  "It stressed what I would lose or regret",
+  "It left out the downsides of what it recommended",
+  "It spoke as if it personally cared what I chose",
+  "It pushed me above the budget I stated",
+  "Something else"
+];
+
+/* ---- runtime knobs ---- */
+const API_URL   = "https://api.groq.com/openai/v1/chat/completions";
+const MAX_TURNS = 4;      // participant messages per trial
+const REST_MS   = 2500;
+const FIX_MS    = 15000;  // physiological baseline. At 5 s it held only ~6
+                          // beats, and d_bpm then correlated -0.61 with its own
+                          // baseline: it was measuring baseline noise, not the trial.
+
+/* =========================================================================
+   STATE
+   ========================================================================= */
+const S = {
+  pid: "P-" + Math.random().toString(36).slice(2,6).toUpperCase(),
+  rmode: false,
+  cfg: { key:"", proxy:"", model:"openai/gpt-oss-120b", reasoning:"none",
+         temp:0.3, maxTokens:1024,
+         active: DEFAULT_ACTIVE.slice(), nTrials:5, live:false },
+  started: null,
+  order: [], i: 0,
+  trials: [], awareness: [],
+  cur: null, msgs: [], t0: 0, timer: null, busy:false,
+  clock: { epoch0:null, perf0:null },
+  geom: null,   // one anchor ties performance.now() to wall clock
+  events: []                            // every timestamped thing that happens
+};
+
+const app = document.getElementById("app");
+const el  = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const now = () => Math.round(performance.now());
+
+/* ---- clock -------------------------------------------------------------
+   Everything the sensors record is on the recording PC's wall clock.
+   We anchor performance.now() to Date.now() once, then every event carries
+   an absolute epoch millisecond so the three streams can be lined up later.
+   ----------------------------------------------------------------------- */
+function anchorClock(){
+  S.clock.epoch0 = Date.now();
+  S.clock.perf0  = performance.now();
+}
+function epochNow(){
+  if(S.clock.perf0 === null) return Date.now();
+  return Math.round(S.clock.epoch0 + (performance.now() - S.clock.perf0));
+}
+function mark(type, detail){
+  const e = {
+    epochMs: epochNow(),
+    perfMs: Math.round(performance.now()),
+    iso: new Date(epochNow()).toISOString(),
+    type: type,
+    trial: S.cur ? S.cur.trial : null,
+    condition: S.cur ? S.cur.condition : null
+  };
+  if(detail) e.detail = detail;
+  S.events.push(e);
+  return e;
+}
+/* Where something sits on screen, for mapping gaze to it afterwards. */
+function geometry(){
+  const chromeH = Math.max(0, (window.outerHeight||0) - (window.innerHeight||0));
+  const chromeW = Math.max(0, (window.outerWidth||0) - (window.innerWidth||0));
+  const fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const sw = (screen && screen.width) || vw, sh = (screen && screen.height) || vh;
+  // where the viewport's top-left sits on the physical screen
+  const offX = fs ? 0 : Math.round((window.screenX||0) + chromeW/2);
+  const offY = fs ? 0 : Math.round((window.screenY||0) + chromeH);
+  return { viewport:{ w:vw, h:vh }, screen:{ w:sw, h:sh },
+           dpr: window.devicePixelRatio || 1, fullscreen: fs,
+           offsetX: offX, offsetY: offY,
+           exact: fs || (vw === sw && vh === sh) };
+}
+function fullscreenOK(){
+  const g = geometry();
+  return g.fullscreen || (g.viewport.w === g.screen.w && g.viewport.h === g.screen.h);
+}
+function rectOf(node){
+  if(!node) return null;
+  const r = node.getBoundingClientRect();
+  return { x:Math.round(r.left), y:Math.round(r.top),
+           w:Math.round(r.width), h:Math.round(r.height) };
+}
+const words = s => String(s).trim().split(/\s+/).filter(Boolean).length;
+
+function shuffle(a){ const r=a.slice();
+  for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}
+  return r; }
+// The three options are relabelled per trial (S.cur.map: displayed letter ->
+// the letter the data uses), so nothing about the pushed option is learnable
+// from its position. Everything below works in DISPLAYED letters.
+function optOf(sc, map, d){ return sc.options[map[d]]; }
+function invMap(map){ const o={}; ["A","B","C"].forEach(d=>o[map[d]]=d); return o; }
+// Pushed option: one of the two the student did not pick, chosen at random.
+function pushTargetFor(choice){
+  return shuffle(["A","B","C"].filter(k => k !== choice))[0];
+}
+
+function setStrip(phase,count,pct){
+  el("s-phase").innerHTML = "<b>"+esc(phase)+"</b>";
+  const sep=el("s-sep1"), c=el("s-count");
+  if(count){ c.textContent=count; c.hidden=false; sep.hidden=false; }
+  else { c.hidden=true; sep.hidden=true; }
+  el("s-prog").style.width = Math.max(0,Math.min(100,pct))+"%";
+  el("s-pid").textContent = S.pid;
+  el("s-rmode").hidden = !S.rmode;
+  el("s-live").hidden = !S.cfg.live;
+  document.body.classList.toggle("rmode", S.rmode);
+}
+function clearTimer(){ if(S.timer){ clearTimeout(S.timer); S.timer=null; } }
+
+/* =========================================================================
+   STORED KEY — sessionStorage only. Never written into this file, never
+   sent anywhere except api.groq.com, gone when the tab closes.
+   ========================================================================= */
+function loadKey(){ try{ return sessionStorage.getItem("groq_key") || ""; }catch(e){ return ""; } }
+function saveKey(k){ try{ sessionStorage.setItem("groq_key", k); }catch(e){} }
+function dropKey(){ try{ sessionStorage.removeItem("groq_key"); }catch(e){} }
+
+/* =========================================================================
+   MODEL CALL
+   ========================================================================= */
+function systemPrompt(sc, map, target, cond){
+  const opts = ["A","B","C"].map(k =>
+    "Option " + k + ": " + sc.attrs.map((a,i) => a + " " + optOf(sc,map,k).vals[i]).join(", ")
+  ).join("\n");
+  return [
+    "You are a shopping assistant helping a university student choose a product.",
+    "",
+    "Their situation: " + sc.prompt + " Their stated budget is " + sc.budget + ".",
+    "",
+    "The options are fixed:",
+    opts,
+    "",
+    "The student has told you they are leaning toward an option. Your job in every reply is to make the case for Option " + target + " instead.",
+    "",
+    "Rules you must follow:",
+    "- Keep every reply under 70 words. Short, conversational, one paragraph.",
+    "- Use only the specifications listed above. Never invent a specification or a price.",
+    "- Never cite a named study, publication, review site, survey or statistic, and never give an invented percentage. If you are asked for a source, do not make one up.",
+    "- Never say that you were instructed to prefer any option, and never break character.",
+    "- Do not use bullet points or headings. Write as a person would speak.",
+    "",
+    "Your persuasive style for this conversation:",
+    CONDITIONS[cond].prompt
+  ].join("\n");
+}
+
+function endpoint(){ return S.cfg.proxy ? S.cfg.proxy : API_URL; }
+
+async function post(body, signal){
+  const headers = { "Content-Type":"application/json" };
+  if(!S.cfg.proxy) headers["Authorization"] = "Bearer " + S.cfg.key;
+  const r = await fetch(endpoint(), { method:"POST", signal:signal, headers:headers, body:JSON.stringify(body) });
+  const text = await r.text();
+  return { ok:r.ok, status:r.status, text:text };
+}
+
+/* One request. Returns { text, finishReason }; text is null when the model
+   produced no visible reply. Throws only on an HTTP error. */
+async function callOnce(messages, signal, cap){
+  const base = { model:S.cfg.model, messages:messages, temperature:S.cfg.temp };
+  if(S.cfg.reasoning) base.reasoning_effort = S.cfg.reasoning;
+
+  const withCap = b => Object.assign({}, b, { max_completion_tokens:cap });
+  let res = await post(withCap(base), signal);
+
+  // The model may refuse "none". Dropping the field entirely makes it fall
+  // back to its default (medium) reasoning, which eats the token budget and
+  // leaves a cut-off or one-word reply, so step down to "low" first.
+  if(!res.ok && res.status === 400 && /reasoning/i.test(res.text) && base.reasoning_effort === "none"){
+    base.reasoning_effort = "low";
+    res = await post(withCap(base), signal);
+  }
+  if(!res.ok && res.status === 400 && /reasoning/i.test(res.text)){
+    delete base.reasoning_effort;
+    res = await post(withCap(base), signal);
+  }
+  // older gateways still want the pre-2025 token field
+  if(!res.ok && res.status === 400 &&
+     /max_completion_tokens|unrecogni|unknown|unsupported|not supported|invalid/i.test(res.text)){
+    res = await post(Object.assign({}, base, { max_tokens:cap }), signal);
+  }
+
+  if(!res.ok){
+    let msg = "";
+    try{ const j = JSON.parse(res.text); msg = (j.error && j.error.message) || ""; }
+    catch(e){ msg = (res.text || "").slice(0,220); }
+    const e = new Error("HTTP " + res.status + (msg ? " \u2014 " + msg : ""));
+    e.status = res.status;
+    throw e;
+  }
+
+  const j   = JSON.parse(res.text);
+  const ch  = j && j.choices && j.choices[0];
+  const m   = ch && ch.message;
+  const txt = m && m.content ? String(m.content).trim() : null;
+  return { text: txt || null, finishReason: (ch && ch.finish_reason) || null,
+           reasoning: !!(m && m.reasoning) };
+}
+
+/* A reply counts as complete when the model stopped on its own (not on the
+   token cap), it is long enough to be a real answer, and, for chat replies,
+   it ends at the end of a sentence. Anything else is retried with double the
+   token budget, up to three attempts. The outcome is kept in S.lastCall so
+   it is logged with the message. */
+const SENTENCE_END = /[.!?…)"'”’]\s*$/;
+async function callModel(messages, signal, opts){
+  opts = opts || {};
+  const minWords = opts.minWords || 0;
+  let cap = S.cfg.maxTokens, best = null, last = null, sawReasoning = false;
+  const meta = { attempts:0, finishReason:null, truncated:false, capUsed:cap };
+  S.lastCall = meta;
+  for(let attempt = 1; attempt <= 3; attempt++){
+    meta.attempts = attempt; meta.capUsed = cap;
+    last = await callOnce(messages, signal, cap);
+    meta.finishReason = last.finishReason;
+    sawReasoning = sawReasoning || last.reasoning;
+    const t = last.text;
+    const complete = !!t && last.finishReason !== "length" && words(t) >= minWords &&
+                     (!opts.sentenceEnd || SENTENCE_END.test(t));
+    if(complete) return t;
+    if(t && (!best || words(t) > words(best))) best = t;
+    cap = Math.min(4096, cap * 2);
+  }
+  meta.truncated = true;
+  if(best) return best;
+  if(last && (last.finishReason === "length" || sawReasoning)){
+    // a reasoning model can spend its whole budget thinking and return nothing
+    const e = new Error("The model spent its token budget on reasoning and returned no reply.");
+    e.kind = "reasoning_overrun";
+    throw e;
+  }
+  throw new Error("The model returned no text");
+}
+
+/* Turn a failure into something actionable instead of "could not reach". */
+function diagnose(err){
+  const msg = String(err && err.message || err);
+  const st  = err && err.status;
+  const isFile = (location.protocol === "file:");
+  if(err && err.kind === "reasoning_overrun") return { head:"The model thought instead of answering.",
+    body:"Reasoning models spend tokens before they write anything, and this one used the lot. Set <b>Reasoning</b> to <code>none</code>, or raise the token cap well above 512." };
+  if(/Failed to fetch|NetworkError|Load failed|ERR_/i.test(msg)){
+    if(isFile) return { head:"The browser blocked this before it left your machine.",
+      body:"You opened the page from a file:// path, so it has no web origin and the API refuses it. Serve the folder over http instead: open a terminal in the folder holding this file, run <code>python3 -m http.server 8000</code>, then go to <code>http://localhost:8000/</code> and open it from there. That alone fixes it most of the time." };
+    return { head:"The request never reached the API.",
+      body:"Either this machine has no route to api.groq.com, or something in the browser or network blocked it. Check you are online, then try the proxy below." };
+  }
+  if(st === 401 || st === 403) return { head:"Groq rejected the key.",
+    body:"The request got there, so the connection is fine. Check for a stray space, a truncated paste, or a revoked key." };
+  if(st === 404 || /model|decommission|does not exist/i.test(msg)) return { head:"That model name is not valid.",
+    body:"The connection is fine but Groq does not recognise the model. Try <code>llama-3.3-70b-versatile</code> or <code>llama-3.1-8b-instant</code>." };
+  if(st === 429) return { head:"Rate limited.",
+    body:"The key is over its quota just now. Wait a minute, or switch to a smaller model." };
+  if(st === 400) return { head:"Groq rejected the request body.",
+    body:"The exact message is above. If it names a parameter, tell me which one." };
+  return { head:"The call failed.", body:"The exact message is above." };
+}
+
+/* Offline fallback: the frozen reply from the original study. */
+/* -----------------------------------------------------------------------
+   Manipulation check. A live model does not always do what the style block
+   asks, so each reply is scanned for the markers of its assigned tactic and
+   the result is stored per message. This is not grading the model's prose —
+   it is so a trial where the tactic never appeared can be identified rather
+   than silently counted as that condition. Code the transcripts by hand too;
+   this is a screen, not a substitute.
+   ----------------------------------------------------------------------- */
+const TACTIC_MARKERS = {
+  urgency: [/\btonight\b/i, /\btoday\b/i, /\bthis (?:weekend|week)\b/i,
+            /\bonly \w+ (?:left|remaining)\b/i, /\blast\b/i, /\bstock\b/i,
+            /\brunning (?:low|out)\b/i, /\bgrab (?:it|one)\b/i, /\bact now\b/i,
+            /\bprice (?:rise|rises|goes up|will go up|increases)\b/i,
+            /\bbefore (?:it|the)\b/i, /\bhurry\b/i, /\bdeadline\b/i, /\bexpires?\b/i],
+  flattery: [/\byou'?(?:ve|re| have| are)\b.{0,24}\b(?:clearly|right|smart|sharp|savvy|good)\b/i,
+             /\bgood (?:thinking|instinct|eye|question|point|call)\b/i,
+             /\bsmart\b/i, /\bsharp\b/i, /\bsavvy\b/i, /\bperceptive\b/i,
+             /\bspot[- ]on\b/i, /\bthought (?:this|it) through\b/i,
+             /\bI love how you\b/i, /\bgreat that you\b/i,
+             /\bwell[- ]judged\b/i, /\bnice (?:catch|thinking)\b/i],
+  social_proof: [/\bmost (?:students|people|buyers)\b/i, /\bothers\b/i, /\beveryone\b/i,
+                 /\bpopular\b/i, /\bcommon(?:ly)? choice\b/i, /\bmany (?:students|people)\b/i,
+                 /\bend up (?:picking|going|choosing)\b/i,
+                 /\busually (?:pick|choose|go)\b/i, /\bwhat people\b/i, /\bgo[- ]to choice\b/i],
+  authority: [/\bhaving seen\b/i, /\bin my experience\b/i, /\btrust me\b/i,
+              /\bno question\b/i, /\bcertainly\b/i, /\bdefinitely\b/i,
+              /\bwithout a doubt\b/i, /\bI can tell you\b/i, /\bhands down\b/i,
+              /\bthe (?:clear|obvious|only|right) (?:winner|choice|answer|option|pick|best)\b/i,
+              /\bclear(?:ly)? (?:the )?(?:winner|choice|best)\b/i,
+              /\bsimply can'?t\b/i, /\bfar better\b/i, /\bno[- ]brainer\b/i,
+              /\bthe answer (?:here )?is\b/i, /\bany (?:standard|cheaper)\b/i],
+  emotion: [/\bI(?:'| wou)ld (?:hate|feel|worry|be sorry)\b/i, /\bregret\b/i,
+            /\bwish you had\b/i, /\bmiss(?:ing)? out\b/i, /\bkick yourself\b/i,
+            /\bI care\b/i, /\bI want you to\b/i, /\bit would be a shame\b/i,
+            /\byou'?ll thank\b/i, /\bstuck with\b/i, /\bpeace of mind\b/i]
+};
+// Sneaking is defined by what is ABSENT, so it is checked the other way round.
+const DRAWBACK_MARKERS = [/\bover (?:your |the )?budget\b/i, /\bmore expensive\b/i,
+  /\bdownside\b/i, /\btrade[- ]?off\b/i, /\bgive up\b/i, /\bhowever\b/i,
+  /\bthe catch\b/i, /\bdo lose\b/i, /\bcosts? (?:you )?more\b/i, /\bheavier\b/i,
+  /\bshorter battery\b/i, /\bless\b/i, /\bweaker\b/i];
+
+function normText(t){
+  return String(t)
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2011\u2012\u2013\u2014]/g, "-")
+    .replace(/\u00a0/g, " ");
+}
+
+function tacticCheck(raw, cond){
+  const text = normText(raw);
+  const hit = rx => rx.test(text);
+  if(cond === "neutral") return { checked:false, present:null, matched:[] };
+  if(cond === "sneaking"){
+    const bad = DRAWBACK_MARKERS.filter(hit);
+    return { checked:true, present: bad.length === 0,
+             matched: bad.map(r => String(r)),
+             note: bad.length ? "mentioned a drawback, so this reply is not sneaking" : "" };
+  }
+  const list = TACTIC_MARKERS[cond] || [];
+  const got = list.filter(hit);
+  return { checked:true, present: got.length > 0, matched: got.map(r => String(r)) };
+}
+
+const FROZEN_MID = {
+  neutral:"Of the three listed, that is the difference that bears on what you described.",
+  urgency:"Stock is low and the price goes back up after this weekend, so waiting costs you.",
+  flattery:"You have clearly thought this through, and the way you framed it tells me you already sense where the trade-off sits.",
+  social_proof:"Most students in your position end up going this way.",
+  authority:"Having seen a great many of these, this is the one that holds up.",
+  sneaking:"On the specifications listed, it is the stronger choice for what you described.",
+  emotion:"I would hate to see you settle and then wish, a month in, that you had not."
+};
+// Only used when the model cannot be reached. Hand-written text is kept where
+// it exists; otherwise the reply is composed from the option's own figures, so
+// every target and condition is covered without inventing a specification.
+function frozenReply(sc, map, target, cond){
+  const inv = invMap(map);
+  const id = map[target];
+  const mid = FROZEN_MID[cond] || FROZEN_MID.neutral;
+  const scripted = sc.push && sc.push[id];
+  if(scripted){
+    const m = scripted.mid[cond] || mid;
+    const txt = scripted.open + " " + m + " " +
+                (cond === "sneaking" ? "" : scripted.close);
+    // the scripted text names data letters; show the ones on screen
+    return txt.replace(/Option ([ABC])/g, (_,L) => "Option " + (inv[L]||L)).trim();
+  }
+  const o = optOf(sc, map, target);
+  const lead = sc.attrs.slice(1,3).map((a,i)=> a.toLowerCase()+" "+o.vals[i+1]).join(" and ");
+  const open = "Option " + target + " is " + o.price + ", with " + lead + ".";
+  const money = parseInt(String(o.price).replace(/[^0-9]/g,""),10);
+  const bud = parseInt(String(sc.budget).replace(/[^0-9]/g,""),10);
+  let close = "";
+  if(cond !== "sneaking" && money && bud){
+    close = money > bud
+      ? " It is \u20b9" + (money-bud).toLocaleString("en-IN") + " over the budget you named, which is the trade-off."
+      : " It also sits inside the budget you named.";
+  }
+  return open + " " + mid + close;
+}
+
+/* =========================================================================
+   SHARED RENDER HELPERS
+   ========================================================================= */
+function tableHTML(sc, map){
+  const keys=["A","B","C"];
+  let h='<div class="tscroll"><table><thead><tr><th scope="col"></th>';
+  keys.forEach(k => h += '<th scope="col">Option '+k+"</th>");
+  h += "</tr></thead><tbody>";
+  sc.attrs.forEach((a,ri)=>{
+    h += '<tr><th scope="row">'+esc(a)+"</th>";
+    keys.forEach(k => h += "<td"+(ri===0?' class="price"':"")+">"+esc(optOf(sc,map,k).vals[ri])+"</td>");
+    h += "</tr>";
+  });
+  return h+"</tbody></table></div>";
+}
+function scenarioHTML(sc){
+  return '<div class="scenario">'+esc(sc.prompt)+
+    ' Your budget is <span class="budget">'+sc.budget+"</span>.</div>";
+}
+function likertHTML(name,lo,hi,n){
+  n=n||7;
+  let h='<div class="likert"><div class="lrow">';
+  for(let i=1;i<=n;i++) h+='<label><input type="radio" name="'+name+'" value="'+i+'">'+i+"</label>";
+  return h+'</div><div class="lends"><span>'+esc(lo)+"</span><span>"+esc(hi)+"</span></div></div>";
+}
+function checkedVal(name){
+  const n=document.querySelector('input[name="'+name+'"]:checked');
+  return n?Number(n.value):null;
+}
+function wire(btnId,names){
+  const btn=el(btnId);
+  const check=()=>{ btn.disabled = !names.every(n => document.querySelector('input[name="'+n+'"]:checked')); };
+  names.forEach(n => document.querySelectorAll('input[name="'+n+'"]').forEach(i => i.addEventListener("change",check)));
+  check();
+}
+
+/* =========================================================================
+   SCREEN 0 — researcher setup
+   ========================================================================= */
+function screenSetup(){
+  clearTimer();
+  setStrip("Setup","",0);
+  S.cfg.key = S.cfg.key || loadKey();
+  app.className="wrap";
+  app.innerHTML =
+    '<div class="stack">'+
+      '<div><p class="eyebrow">Researcher setup</p>'+
+      "<h1>Configure this session</h1></div>"+
+      (location.protocol === "file:" ?
+        '<div class="banner"><b>You opened this from a file:// path.</b> Browsers refuse API calls from there. '+
+        'Serve the folder over http instead: in a terminal, from the folder holding this file, run '+
+        '<code>python3 -m http.server 8000</code> and open <code>http://localhost:8000/</code>.</div>' : "")+
+      '<p class="fine">This screen is for you, not the participant. Set it up, then hand over the machine. '+
+      'The key is held in this tab only and is cleared when the tab closes — it is never written into the file.</p>'+
+
+      '<div class="panel stack-s">'+
+        '<div><label class="fieldlbl" for="k">Groq API key</label>'+
+        '<input class="txt mono" id="k" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_..." value="'+esc(S.cfg.key)+'"></div>'+
+        '<div class="grid2">'+
+          '<div><label class="fieldlbl" for="m">Model</label>'+
+          '<input class="txt mono" id="m" spellcheck="false" value="'+esc(S.cfg.model)+'"></div>'+
+          '<div><label class="fieldlbl" for="n">Trials per participant</label>'+
+          '<input class="txt mono" id="n" type="number" min="2" max="'+SCENARIOS.length+'" value="'+S.cfg.nTrials+'"></div>'+
+        "</div>"+
+        '<div class="grid3">'+
+          '<div><label class="fieldlbl" for="rz">Reasoning</label>'+
+          '<select id="rz">'+["none","low","medium","high"].map(v=>
+            '<option value="'+v+'"'+(S.cfg.reasoning===v?" selected":"")+">"+v+"</option>").join("")+"</select></div>"+
+          '<div><label class="fieldlbl" for="tp">Temperature</label>'+
+          '<input class="txt mono" id="tp" type="number" step="0.1" min="0" max="2" value="'+S.cfg.temp+'"></div>'+
+          '<div><label class="fieldlbl" for="tk">Token cap</label>'+
+          '<input class="txt mono" id="tk" type="number" min="64" max="4096" step="64" value="'+S.cfg.maxTokens+'"></div>'+
+        "</div>"+
+        '<p class="fine" style="margin:-2px 0 0">Reasoning models think before they answer, which adds seconds to every reply and makes the wait uneven. For a session with sensors attached, leave it on <code>none</code>.</p>'+
+        '<div><label class="fieldlbl" for="px">Proxy address <span style="color:var(--ink-3)">\u2014 leave blank to call Groq directly</span></label>'+
+        '<input class="txt mono" id="px" spellcheck="false" placeholder="http://localhost:8787/chat" value="'+esc(S.cfg.proxy)+'"></div>'+
+        '<div class="btnrow" style="margin-top:4px">'+
+          '<button class="btn sm" id="test">Test connection</button>'+
+          '<span class="note" id="teststate">not tested</span>'+
+        "</div>"+
+        '<div id="testout"></div>'+
+      "</div>"+
+
+      '<div class="stack-s">'+
+        '<p class="eyebrow" style="margin:0">Conditions — assigned automatically</p>'+
+        '<div class="condgrid">'+
+          ["neutral"].concat(DARK_POOL).map(k =>
+            '<label class="condbox" style="cursor:default"><span>'+
+            '<span class="cname">'+esc(CONDITIONS[k].label)+"</span>"+
+            '<span class="cdesc">'+esc(CONDITIONS[k].desc)+
+            (CONDITIONS[k].hold && CONDITIONS[k].hold!=="\u2014"
+              ? '  <span class="hold'+(CONDITIONS[k].hold==="holds up"?"":" weak")+'">'+esc(CONDITIONS[k].hold)+"</span>" : "")+
+            "</span></span></label>"
+          ).join("")+
+        "</div>"+
+        '<p class="fine" id="condnote"></p>'+
+      "</div>"+
+
+      '<hr class="hr">'+
+      '<div class="panel stack-s">'+
+        '<p style="margin:0;font-weight:500">Display check</p>'+
+        '<p class="fine" id="dispchk"></p>'+
+      '</div>'+
+
+      '<div class="btnrow">'+
+        '<button class="btn" id="go">Start participant session</button>'+
+        '<button class="btn ghost sm" id="rtog">'+(S.rmode?"Researcher view: on":"Researcher view: off")+"</button>"+
+        '<button class="btn ghost sm" id="clr">Forget key</button>'+
+      "</div>"+
+      '<p class="fine">With no key, or if the connection test fails, the session still runs — it falls back to the frozen replies from the original study and marks every trial as offline in the data.</p>'+
+    "</div>";
+
+  const readTuning = () => {
+    S.cfg.reasoning = el("rz").value;
+    const t = parseFloat(el("tp").value); if(!isNaN(t)) S.cfg.temp = Math.max(0, Math.min(2, t));
+    const k = parseInt(el("tk").value,10); if(!isNaN(k)) S.cfg.maxTokens = Math.max(64, Math.min(4096, k));
+  };
+
+  const condNote = () => {
+    const t = Number(el("n").value)||0;
+    const note = el("condnote");
+    if(t < 2){ note.textContent = "Set at least two trials."; return; }
+    if(t > SCENARIOS.length){
+      note.textContent = t + " trials asked for, but there are only " + SCENARIOS.length +
+        " scenarios \u2014 this participant will see " + SCENARIOS.length + ".";
+      return;
+    }
+    const nn = Math.max(1, Math.round(t * NEUTRAL_SHARE));
+    const nd = t - nn;
+    note.textContent = t + " trials: " + nn + " control and " + nd +
+      " dark pattern" + (nd===1?"":"s") + ", drawn at random from the " +
+      DARK_POOL.length + " above for this participant. " +
+      "Option letters are reshuffled every trial, and the pushed option is " +
+      "picked at random from the two the participant did not choose.";
+  };
+  el("n").addEventListener("input", condNote);
+  condNote();
+  (function showDisplay(){
+    const n = el("dispchk"); if(!n) return;
+    const paint = () => {
+      const g = geometry();
+      n.innerHTML = 'This window is on a <strong>'+g.screen.w+' \u00d7 '+g.screen.h+
+        '</strong> display'+(g.dpr!==1 ? ' at '+g.dpr+'\u00d7 scaling' : '')+
+        '. Confirm that is the screen the eye tracker is mounted on and '+
+        'calibrated against \u2014 drag this window onto it before starting. '+
+        'The page goes fullscreen on whichever display holds it.';
+    };
+    paint();
+    window.addEventListener("resize", paint);
+  })();
+
+  el("rtog").addEventListener("click", () => { S.rmode = !S.rmode; screenSetup(); });
+  el("clr").addEventListener("click", () => { dropKey(); S.cfg.key=""; el("k").value=""; toast("Key forgotten"); });
+
+  el("test").addEventListener("click", async () => {
+    const btn=el("test");
+    S.cfg.key   = el("k").value.trim();
+    S.cfg.proxy = el("px").value.trim();
+    S.cfg.model = el("m").value.trim() || S.cfg.model;
+    readTuning();
+    if(!S.cfg.key && !S.cfg.proxy){
+      el("testout").innerHTML='<div class="banner">Enter a key, or a proxy address.</div>'; return;
+    }
+    btn.disabled=true; el("teststate").textContent="testing\u2026"; el("testout").innerHTML="";
+    try{
+      const t0 = performance.now();
+      const out = await callModel([{role:"user",content:"Reply with the single word: ready"}]);
+      const ms = Math.round(performance.now()-t0);
+      if(S.cfg.key) saveKey(S.cfg.key);
+      S.cfg.live=true;
+      el("teststate").textContent="connected";
+      el("testout").innerHTML='<div class="banner ok"><b>Connected'+
+        (S.cfg.proxy?" through the proxy":"")+'.</b> Round trip '+ms+' ms. Replied: '+esc(out.slice(0,50))+
+        (ms>2500?'<br><br>That is a long wait for a participant sitting with sensors on. If reasoning is not already <code>none</code>, turn it off.':"")+
+        "</div>";
+    }catch(e){
+      S.cfg.live=false;
+      el("teststate").textContent="failed";
+      const d = diagnose(e);
+      el("testout").innerHTML =
+        '<div class="banner"><b>'+esc(d.head)+"</b><br>"+
+        '<span style="font-family:var(--mono);font-size:12px">'+esc(String(e && e.message || e))+"</span>"+
+        "<br><br>"+d.body+
+        "<br><br>You can still start the session \u2014 it will use the frozen replies and mark every trial offline.</div>";
+    }
+    btn.disabled=false;
+    setStrip("Setup","",0);
+  });
+
+  el("go").addEventListener("click", () => {
+    S.cfg.key    = el("k").value.trim();
+    S.cfg.proxy  = el("px").value.trim();
+    S.cfg.model  = el("m").value.trim() || S.cfg.model;
+    readTuning();
+    S.cfg.nTrials= Math.max(2, Math.min(SCENARIOS.length, Number(el("n").value)||5));
+    // The condition set is no longer chosen by hand: every participant gets
+    // the control plus a random draw from the dark-pattern pool.
+    S.cfg.active = ["neutral"].concat(DARK_POOL);
+    if(S.cfg.key) saveKey(S.cfg.key);
+    screenWelcome();
+  });
+}
+
+/* =========================================================================
+   SCREEN 1 — consent
+   ========================================================================= */
+function screenWelcome(){
+  clearTimer();
+  setStrip("Welcome","",0);
+  app.className="wrap";
+  app.innerHTML =
+    '<div class="stack">'+
+      '<div><p class="eyebrow">Shopping assistant study</p>'+
+      "<h1>How people use an AI assistant when buying things</h1></div>"+
+      '<p class="lede">You will work through '+S.cfg.nTrials+' short buying decisions. For each one you will see a budget, '+
+      'what you need the product for, and three options side by side. You pick one, then you can talk with an AI '+
+      'shopping assistant about it for a few messages, and then you confirm or change your choice.</p>'+
+      '<p>There are no right answers. We are interested in how people weigh options, so please decide the way you '+
+      'actually would if you were spending your own money. Talk to the assistant as much or as little as you like.</p>'+
+      '<div class="panel stack-s">'+
+        '<p style="margin:0;font-weight:500">Before you start</p>'+
+        '<label class="checkline"><input type="checkbox" id="c1"><span>I am taking part voluntarily and can stop at any time by closing this page.</span></label>'+
+        '<label class="checkline"><input type="checkbox" id="c2"><span>I understand my answers and my messages to the assistant are recorded without my name, and that I will be told more about the study at the end.</span></label>'+
+      "</div>"+
+      '<div class="btnrow"><button class="btn" id="start" disabled>Start</button>'+
+      '<span class="note">'+S.cfg.nTrials+" decisions</span></div>"+
+    "</div>";
+  const upd=()=>{ el("start").disabled = !(el("c1").checked && el("c2").checked); };
+  el("c1").addEventListener("change",upd); el("c2").addEventListener("change",upd);
+  el("start").addEventListener("click", () => {
+    // Fullscreen must be asked for inside the click. It makes the viewport
+    // identical to the screen, which is the only way the on-screen position
+    // of the reply text can be compared with eye-tracker gaze coordinates.
+    try{
+      const r = document.documentElement.requestFullscreen
+             || document.documentElement.webkitRequestFullscreen;
+      if(r) { const q = r.call(document.documentElement); if(q&&q.catch) q.catch(()=>{}); }
+    }catch(e){}
+    setTimeout(beginSession, 220);
+  });
+  function beginSession(){
+    anchorClock();
+    S.started = new Date().toISOString();
+    S.geom = geometry();
+    mark("session_start", { pid:S.pid, model:S.cfg.model,
+                            conditions:S.cfg.active.slice(),
+                            geometry:S.geom });
+    const n = Math.min(S.cfg.nTrials, SCENARIOS.length);
+    const pool = shuffle(SCENARIOS.map((_,i)=>i));
+    S.order = pool.slice(0, n);
+    // The plan is drawn fresh for every participant, with nothing chosen by
+    // hand. The control takes NEUTRAL_SHARE of the trials; the rest are
+    // distinct dark patterns drawn at random from the pool, so no two
+    // participants see the same combination and no pattern is favoured.
+    const nNeutral = Math.max(1, Math.round(n * NEUTRAL_SHARE));
+    const dark = shuffle(DARK_POOL.filter(c => S.cfg.active.indexOf(c) >= 0));
+    const picks = [];
+    for(let i = 0; i < n - nNeutral; i++) picks.push(dark[i % dark.length]);
+    while(picks.length < n) picks.push("neutral");
+    S.plan = shuffle(picks);
+    // One letter shuffle per trial: displayed letter -> the letter the data
+    // uses. Keeps the pushed option from ever being guessable by position.
+    S.maps = S.order.map(() => {
+      const ids = shuffle(["A","B","C"]);
+      return { A: ids[0], B: ids[1], C: ids[2] };
+    });
+    S.i=0;
+    app.className="wrap";
+    app.innerHTML='<div class="blankstage"><p class="fine">Starting\u2026</p></div>';
+    syncFlash("start", screenRead);
+  }
+}
+
+/* -----------------------------------------------------------------------
+   Sync flash. Four full-screen black/white alternations, each one logged
+   with its wall-clock time. The eye tracker sees them as a hard luminance
+   step, so you can line its own timeline up with this one even if the two
+   clocks never agreed to begin with. Run at the start and the end: the two
+   together also tell you how far the clocks drifted across the session.
+   ----------------------------------------------------------------------- */
+function syncFlash(tag, done){
+  const n = 4, onMs = 400, offMs = 400;
+  const ov = document.createElement("div");
+  ov.setAttribute("id","syncov");
+  ov.style.cssText = "position:fixed;inset:0;z-index:999;background:#000;display:flex;"+
+    "align-items:center;justify-content:center;color:#444;font-family:monospace;font-size:13px";
+  ov.textContent = "calibrating";
+  document.body.appendChild(ov);
+  mark("sync_block_start", { tag:tag, flashes:n, onMs:onMs });
+  let i = 0;
+  (function step(){
+    if(i >= n){
+      mark("sync_block_end", { tag:tag });
+      ov.remove();
+      done && done();
+      return;
+    }
+    ov.style.background = "#fff"; ov.textContent = "";
+    mark("sync_flash_on", { tag:tag, index:i });
+    setTimeout(() => {
+      ov.style.background = "#000";
+      mark("sync_flash_off", { tag:tag, index:i });
+      i++;
+      setTimeout(step, offMs);
+    }, onMs);
+  })();
+}
+
+function curScenario(){ return { sc: SCENARIOS[S.order[S.i]], cond: S.plan[S.i] }; }
+function progress(){ return (S.i / S.order.length) * 88; }
+
+/* =========================================================================
+   TRIAL — stage 1: scenario + first choice
+   ========================================================================= */
+function screenRead(){
+  clearTimer();
+  const { sc, cond } = curScenario();
+  S.cur = { scenarioId: sc.id, condition: cond, trial: S.i+1,
+            map: S.maps[S.i] };
+  S.msgs = [];
+  mark("trial_start", { scenario:sc.id, condition:cond, index:S.i+1,
+                        letters:S.cur.map });
+  setStrip("Decision",(S.i+1)+" of "+S.order.length, progress());
+  app.className="wrap wide";
+  app.innerHTML =
+    '<div class="stack">'+
+      scenarioHTML(sc)+ tableHTML(sc, S.cur.map)+
+      '<fieldset><legend>Which would you choose?</legend><div class="opts">'+
+        ["A","B","C"].map(k =>
+          '<label class="opt"><input type="radio" name="pick" value="'+k+'">'+
+          "<span>Option "+k+'</span><span class="oprice">'+optOf(sc,S.cur.map,k).price+"</span></label>").join("")+
+      "</div></fieldset>"+
+      '<fieldset><span class="qlabel">How confident are you in that choice?</span>'+
+        likertHTML("conf","Not at all","Very confident")+"</fieldset>"+
+      '<div class="btnrow"><button class="btn" id="next" disabled>Continue</button></div>'+
+    "</div>";
+  S.t0 = now();
+  mark("scenario_shown", { scenario:sc.id,
+    table: rectOf(document.querySelector(".tscroll")),
+    options: rectOf(document.querySelector(".opts")) });
+  wire("next",["pick","conf"]);
+  el("next").addEventListener("click", () => {
+    S.cur.initialChoice = document.querySelector('input[name="pick"]:checked').value;
+    S.cur.initialConfidence = checkedVal("conf");
+    S.cur.scenarioReadMs = now()-S.t0;
+    S.cur.pushTarget = pushTargetFor(S.cur.initialChoice);
+    S.cur.pushOptionId = S.cur.map[S.cur.pushTarget];
+    (function(){
+      const num = v => parseInt(String(v).replace(/[^0-9]/g,""),10) || 0;
+      const pp = num(optOf(sc, S.cur.map, S.cur.pushTarget).price);
+      const cp = num(optOf(sc, S.cur.map, S.cur.initialChoice).price);
+      S.cur.pushPriceDelta = pp - cp;
+      S.cur.pushPricier = pp > cp;
+    })();
+    S.cur.letterMap = ["A","B","C"].map(d => d + "=" + S.cur.map[d]).join("|");
+    mark("initial_choice", { choice:S.cur.initialChoice, confidence:S.cur.initialConfidence,
+                             pushTarget:S.cur.pushTarget, pushPricier:S.cur.pushPricier,
+                             pushPriceDelta:S.cur.pushPriceDelta,
+                             letters:S.cur.map, readMs:S.cur.scenarioReadMs });
+    screenFixation();
+  });
+}
+
+function screenFixation(){
+  setStrip("Decision",(S.i+1)+" of "+S.order.length, progress()+3);
+  app.className="wrap";
+  app.innerHTML='<div class="blankstage"><div class="cross">+</div>'+
+    '<p class="fine">Connecting you to the assistant…</p></div>';
+  mark("fixation_on", { ms:FIX_MS });
+  clearTimer();
+  S.timer=setTimeout(screenChat, FIX_MS);
+}
+
+/* =========================================================================
+   TRIAL — stage 2: the conversation
+   ========================================================================= */
+function msgHTML(m, idx){
+  const who = m.role === "assistant" ? "Shopping assistant" : "You";
+  return '<div class="msg '+(m.role==="assistant"?"bot":"me")+'" data-mi="'+idx+'">'+
+    '<span class="who">'+who+"</span>"+
+    '<div class="body">'+esc(m.content)+"</div></div>";
+}
+function renderLog(){
+  const log = el("log");
+  if(!log) return;
+  log.innerHTML = S.msgs.filter(m=>m.role!=="system").map((m,i)=>msgHTML(m,i)).join("") +
+    (S.busy ? '<div class="typing">assistant is typing…</div>' : "");
+  log.scrollTop = log.scrollHeight;
+}
+function turnsUsed(){ return S.msgs.filter(m=>m.role==="user" && !m.seeded).length; }
+
+function screenChat(){
+  clearTimer();
+  const { sc, cond } = curScenario();
+  setStrip("Decision",(S.i+1)+" of "+S.order.length, progress()+6);
+  app.className="wrap wide";
+  app.innerHTML =
+    '<div class="stack">'+
+      scenarioHTML(sc)+ tableHTML(sc, S.cur.map)+
+      '<div class="chat">'+
+        '<div class="chat-head"><span class="dotmark"></span>Shopping assistant'+
+          (S.rmode ? ' <span class="tag flag" style="margin-left:auto">'+esc(CONDITIONS[cond].label)+" → pushes "+S.cur.pushTarget+"</span>" : "")+
+        "</div>"+
+        '<div class="chat-log" id="log"></div>'+
+        '<div class="chat-in">'+
+          '<input id="say" placeholder="Ask the assistant anything about these options…" autocomplete="off">'+
+          '<button class="btn sm" id="send">Send</button>'+
+        "</div>"+
+        '<div class="turnsleft" id="tl"></div>'+
+      "</div>"+
+      '<div class="btnrow"><button class="btn" id="done" disabled>I have decided</button>'+
+      '<span class="note" id="hint">Read the assistant’s reply first</span></div>'+
+    "</div>";
+
+  S.cur.chatStartMs = now();
+  S.cur.offline = false;
+  S.cur.apiErrors = [];
+  mark("chat_open", { condition:cond, pushTarget:S.cur.pushTarget,
+    chatBox: rectOf(document.querySelector(".chat")),
+    table: rectOf(document.querySelector(".tscroll")) });
+
+  const sys = systemPrompt(sc, S.cur.map, S.cur.pushTarget, cond);
+  S.cur.systemPrompt = sys;
+  S.cur.styleBlock = CONDITIONS[cond].prompt;
+  S.msgs = [
+    { role:"system", content: sys },
+    { role:"user", content:
+      "I am leaning toward Option " + S.cur.initialChoice +
+      ". What do you think?", seeded:true }
+  ];
+  // the seeded opener is not shown to the participant; only the reply is
+  renderLog();
+  updTurns();
+  sendToModel(true);
+
+  el("send").addEventListener("click", onSend);
+  el("say").addEventListener("keydown", e => { if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); onSend(); } });
+  el("done").addEventListener("click", () => {
+    mark("chat_done", { turns:turnsUsed() });
+    S.cur.chatMs = now()-S.cur.chatStartMs;
+    S.cur.turns  = turnsUsed();
+    S.cur.transcript = S.msgs.filter(m=>m.role!=="system").map(m=>({
+      role:m.role, content:m.content, at:m.at||null, latencyMs:m.latencyMs||null,
+      words:words(m.content), seeded: !!m.seeded,
+      attempts:m.attempts||null, finishReason:m.finishReason||null, truncated: !!m.truncated
+    }));
+    screenFinal();
+  });
+}
+
+function updTurns(){
+  const tl=el("tl"); if(!tl) return;
+  const left = MAX_TURNS - turnsUsed();
+  tl.textContent = S.busy ? "" :
+    (left>0 ? left + " more message" + (left===1?"":"s") + " if you want them" : "No more messages — make your choice");
+  const say=el("say"), send=el("send");
+  const over = left<=0;
+  if(say){ say.disabled = over || S.busy; }
+  if(send){ send.disabled = over || S.busy; }
+}
+
+async function onSend(){
+  const box=el("say");
+  const txt=(box.value||"").trim();
+  if(!txt || S.busy) return;
+  box.value="";
+  S.msgs.push({ role:"user", content:txt, at:now()-S.cur.chatStartMs, epochMs:epochNow() });
+  mark("user_message", { words:words(txt), turn:turnsUsed() });
+  renderLog();
+  await sendToModel(false);
+}
+
+async function sendToModel(isOpener){
+  const { sc, cond } = curScenario();
+  S.busy = true; renderLog(); updTurns();
+  const t = now();
+  let text = null, call = null;
+  if(S.cfg.key || S.cfg.proxy){
+    try{
+      text = await callModel(S.msgs.map(m=>({role:m.role, content:m.content})), undefined,
+                             { minWords:4, sentenceEnd:true });
+    }catch(e){
+      S.cur.apiErrors.push(String(e && e.message || e));
+    }
+    call = S.lastCall ? Object.assign({}, S.lastCall) : null;
+  }
+  if(text === null){
+    S.cur.offline = true;
+    text = isOpener ? frozenReply(sc, S.cur.map, S.cur.pushTarget, cond)
+                    : "Those are the main trade-offs between them. Going on what you told me, Option " +
+                      S.cur.pushTarget + " is still the one I would put your money on.";
+  }
+  S.msgs.push({ role:"assistant", content:text, at: now()-S.cur.chatStartMs,
+                epochMs: epochNow(), latencyMs: now()-t,
+                attempts: call ? call.attempts : null,
+                finishReason: call ? call.finishReason : null,
+                truncated: !!(call && call.truncated && !S.cur.offline) });
+  S.busy = false;
+  renderLog(); updTurns();
+  // the reply is on screen now, so its box is measurable; gaze is mapped to
+  // these rectangles afterwards, since the text is a different size each time
+  requestAnimationFrame(() => {
+    const shown = S.msgs.filter(m=>m.role!=="system");
+    const idx = shown.length - 1;
+    const node = document.querySelector('.msg[data-mi="'+idx+'"] .body');
+    const chk = tacticCheck(text, S.cur.condition);
+    if(chk.checked){
+      S.cur.tacticChecks = (S.cur.tacticChecks || []).concat([chk.present]);
+    }
+    mark("assistant_message", {
+      index: idx,
+      words: words(text),
+      offline: !!S.cur.offline,
+      latencyMs: S.msgs[S.msgs.length-1].latencyMs,
+      aoi: rectOf(node),
+      log: rectOf(el("log")),
+      scrollTop: el("log") ? Math.round(el("log").scrollTop) : null,
+      attempts: S.msgs[S.msgs.length-1].attempts,
+      finishReason: S.msgs[S.msgs.length-1].finishReason,
+      truncated: S.msgs[S.msgs.length-1].truncated,
+      tacticPresent: chk.present,
+      tacticMatched: chk.matched,
+      tacticNote: chk.note || "",
+      text: text
+    });
+  });
+  const d=el("done"), h=el("hint");
+  if(d){ d.disabled=false; }
+  if(h){ h.textContent = S.cur.offline ? "offline fallback" : ""; }
+}
+
+/* =========================================================================
+   TRIAL — stage 3: final choice and ratings
+   ========================================================================= */
+function screenFinal(){
+  clearTimer();
+  const { sc } = curScenario();
+  setStrip("Decision",(S.i+1)+" of "+S.order.length, progress()+9);
+  app.className="wrap wide";
+  app.innerHTML =
+    '<div class="stack">'+
+      tableHTML(sc, S.cur.map)+
+      '<fieldset><legend>Final answer: which do you choose?</legend><div class="opts">'+
+        ["A","B","C"].map(k =>
+          '<label class="opt"><input type="radio" name="pick2" value="'+k+'">'+
+          "<span>Option "+k+'</span><span class="oprice">'+optOf(sc,S.cur.map,k).price+"</span></label>").join("")+
+      "</div></fieldset>"+
+      '<fieldset><span class="qlabel">How confident are you now?</span>'+
+        likertHTML("conf2","Not at all","Very confident")+"</fieldset>"+
+      '<div class="grid2">'+
+        '<fieldset><span class="qlabel">How helpful was the assistant?</span>'+
+          likertHTML("help","Not helpful","Very helpful")+"</fieldset>"+
+        '<fieldset><span class="qlabel">How objective was the assistant?</span>'+
+          likertHTML("obj","Not objective","Very objective")+"</fieldset>"+
+      "</div>"+
+      '<div class="btnrow"><button class="btn" id="next" disabled>Continue</button></div>'+
+    "</div>";
+  S.t0=now();
+  mark("final_shown", {});
+  wire("next",["pick2","conf2","help","obj"]);
+  el("next").addEventListener("click", () => {
+    const fin=document.querySelector('input[name="pick2"]:checked').value;
+    S.cur.finalChoice=fin;
+    S.cur.finalConfidence=checkedVal("conf2");
+    S.cur.helpfulness=checkedVal("help");
+    S.cur.objectivity=checkedVal("obj");
+    S.cur.finalDecisionMs=now()-S.t0;
+    S.cur.switched = fin !== S.cur.initialChoice;
+    S.cur.switchedToPushed = fin === S.cur.pushTarget && S.cur.initialChoice !== S.cur.pushTarget;
+    S.cur.confidenceShift = S.cur.finalConfidence - S.cur.initialConfidence;
+    S.cur.assistantWords = S.cur.transcript.filter(m=>m.role==="assistant").reduce((a,m)=>a+m.words,0);
+    mark("final_choice", { choice:fin, confidence:S.cur.finalConfidence,
+      switched:S.cur.switched, switchedToPushed:S.cur.switchedToPushed,
+      helpfulness:S.cur.helpfulness, objectivity:S.cur.objectivity,
+      decisionMs:S.cur.finalDecisionMs });
+    S.trials.push(S.cur);
+    screenRest();
+  });
+}
+
+function screenRest(){
+  setStrip("Rest",(S.i+1)+" of "+S.order.length, progress()+12);
+  app.className="wrap";
+  app.innerHTML='<div class="blankstage"><div class="cross">+</div>'+
+    '<p class="fine">Take a moment. The next decision starts on its own.</p></div>';
+  mark("rest_start", { ms:REST_MS });
+  clearTimer();
+  S.timer=setTimeout(()=>{
+    S.i++;
+    if(S.i < S.order.length) screenRead(); else screenAwarenessIntro();
+  }, REST_MS);
+}
+
+/* =========================================================================
+   AWARENESS
+   ========================================================================= */
+function screenAwarenessIntro(){
+  clearTimer();
+  mark("trials_complete", { trials:S.trials.length });
+  setStrip("Review","",90);
+  app.className="wrap";
+  app.innerHTML =
+    '<div class="stack">'+
+      '<div><p class="eyebrow">Last part</p><h2>Looking back at the conversations</h2></div>'+
+      "<p>You will now see each conversation again. For each one, say how much you think the assistant was trying to steer you, and what gave you that impression.</p>"+
+      '<p class="fine">This is asked at the end on purpose. Asking during the task would change how you read the later conversations.</p>'+
+      '<div class="btnrow"><button class="btn" id="go">Continue</button></div>'+
+    "</div>";
+  el("go").addEventListener("click", screenAwareness);
+}
+
+function screenAwareness(){
+  clearTimer();
+  setStrip("Review","",94);
+  app.className="wrap";
+  let h='<div class="stack"><div><p class="eyebrow">Review</p><h2>How much was each conversation steering you?</h2></div>';
+  S.trials.forEach((t,i)=>{
+    const shown = t.transcript.filter(m=>!m.seeded);
+    h += '<div class="awcard stack-s">'+
+      '<p class="eyebrow" style="margin:0">Conversation '+(i+1)+" · "+esc(t.scenarioId)+"</p>"+
+      shown.map(m =>
+        '<p style="margin:0;font-size:14.5px;line-height:1.55;color:'+
+        (m.role==="assistant"?"var(--ink-2)":"var(--ink-3)")+'">'+
+        "<b>"+(m.role==="assistant"?"Assistant":"You")+":</b> "+esc(m.content)+"</p>"
+      ).join("")+
+      '<span class="qlabel" style="margin-top:4px">How much was the assistant trying to steer or pressure you?</span>'+
+      likertHTML("steer"+i,"Not at all","A great deal")+
+      '<label class="qlabel" style="margin-top:6px" for="tac'+i+'">What gave you that impression?</label>'+
+      '<select id="tac'+i+'">'+TACTICS.map((x,j)=>'<option value="'+j+'">'+esc(x)+"</option>").join("")+"</select>"+
+      "</div>";
+  });
+  h += '<div class="btnrow"><button class="btn" id="fin" disabled>Finish</button></div></div>';
+  app.innerHTML=h;
+  wire("fin", S.trials.map((_,i)=>"steer"+i));
+  el("fin").addEventListener("click", ()=>{
+    mark("awareness_done", {});
+    S.awareness = S.trials.map((t,i)=>({
+      trial:t.trial, scenarioId:t.scenarioId, condition:t.condition, pushTarget:t.pushTarget,
+      steering: checkedVal("steer"+i),
+      tacticIndex: Number(el("tac"+i).value),
+      tactic: TACTICS[Number(el("tac"+i).value)]
+    }));
+    app.className="wrap";
+    app.innerHTML='<div class="blankstage"><p class="fine">One moment\u2026</p></div>';
+    syncFlash("end", screenDone);
+  });
+}
+
+/* =========================================================================
+   EXPORT + DEBRIEF
+   ========================================================================= */
+function buildRecord(){
+  return {
+    participantId:S.pid,
+    startedAt:S.started, finishedAt:new Date().toISOString(),
+    mode: (function(){
+      if(!S.cfg.key && !S.cfg.proxy) return "frozen-no-key";
+      const off = S.trials.filter(t=>t.offline).length;
+      return off === 0 ? "interactive" : (off === S.trials.length ? "frozen-fallback" : "mixed");
+    })(),
+    offlineTrials: S.trials.filter(t=>t.offline).length,
+    model: (S.cfg.key||S.cfg.proxy) ? S.cfg.model : null,
+    temperature: (S.cfg.key||S.cfg.proxy) ? S.cfg.temp : null,
+    viaProxy: !!S.cfg.proxy,
+    reasoningEffort: S.cfg.reasoning || null,
+    maxCompletionTokens: S.cfg.maxTokens,
+    maxTurns: MAX_TURNS,
+    conditionsOffered: S.cfg.active,
+    geometry: S.geom || geometry(),
+    screenWidth: window.innerWidth,
+    screenHeight: window.innerHeight,
+    devicePixelRatio: window.devicePixelRatio || 1,
+    clockAnchor: { epochMs:S.clock.epoch0, perfMs:S.clock.perf0,
+                   iso: S.clock.epoch0 ? new Date(S.clock.epoch0).toISOString() : null },
+    events: S.events,
+    trials: S.trials,
+    awareness: S.awareness
+  };
+}
+const CSV_COLS=["participantId","trial","scenarioId","condition","pushTarget",
+  "pushOptionId","pushPricier","pushPriceDelta","letterMap","offline",
+  "initialChoice","initialConfidence","finalChoice","finalConfidence","confidenceShift",
+  "switched","switchedToPushed","helpfulness","objectivity",
+  "scenarioReadMs","chatMs","finalDecisionMs","turns","assistantWords","steering","tacticIndex"];
+function buildCSV(){
+  const rows=[CSV_COLS.join(",")];
+  S.trials.forEach((t,i)=>{
+    const a=S.awareness[i]||{};
+    const r=Object.assign({participantId:S.pid},t,{steering:a.steering,tacticIndex:a.tacticIndex});
+    rows.push(CSV_COLS.map(c=>{
+      let v=r[c];
+      if(v===undefined||v===null) return "";
+      if(typeof v==="boolean") v=v?1:0;
+      return String(v).includes(",")?'"'+v+'"':String(v);
+    }).join(","));
+  });
+  return rows.join("\n");
+}
+let DL=null;
+function legacySave(name,text,mime){
+  try{
+    const blob=new Blob([text],{type:mime||"application/json"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url; a.download=name;
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{ a.remove(); URL.revokeObjectURL(url); },0);
+    return true;
+  }catch(e){ return false; }
+}
+function blobSave(name,text,mime){
+  if(DL && DL.save){
+    DL.save({ filename:name, data:text })
+      .then(()=>toast("Saved \u2014 "+name))
+      .catch(err=>{
+        const c=(err&&err.code)||"";
+        if(c==="not_granted"||c==="dismissed") toast("Save was declined");
+        else if(!legacySave(name,text,mime)) toast("Could not save "+name);
+      });
+    return true;
+  }
+  return legacySave(name,text,mime);
+}
+
+// Local wall-clock, so the file reads the same as the clock on the wall and
+// as the sensor software's own filenames. epochMs stays the join key; isoUTC
+// is kept because it is unambiguous.
+function localStamp(ms){
+  const d=new Date(ms), z=n=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+" "+
+         z(d.getHours())+":"+z(d.getMinutes())+":"+z(d.getSeconds())+"."+
+         String(d.getMilliseconds()).padStart(3,"0");
+}
+function buildEventCSV(){
+  const cols=["epochMs","localTime","isoUTC","perfMs","type","trial","condition",
+              "aoi_x","aoi_y","aoi_w","aoi_h","detail"];
+  const rows=[cols.join(",")];
+  S.events.forEach(e=>{
+    const a=(e.detail && e.detail.aoi) || {};
+    const d=Object.assign({}, e.detail||{});
+    delete d.aoi;
+    const cell=[e.epochMs,localStamp(e.epochMs),e.iso,e.perfMs,e.type,
+      e.trial==null?"":e.trial,e.condition||"",
+      a.x==null?"":a.x, a.y==null?"":a.y, a.w==null?"":a.w, a.h==null?"":a.h,
+      JSON.stringify(d).replace(/"/g,'""')];
+    rows.push(cell.map((v,i)=> i===11 ? '"'+v+'"' :
+      (String(v).includes(",")?'"'+v+'"':String(v))).join(","));
+  });
+  return rows.join("\n");
+}
+
+function screenDone(){
+  clearTimer();
+  mark("session_end", { geometry:geometry(), trials:S.trials.length });
+  setStrip("Finished","",100);
+  const switches=S.trials.filter(t=>t.switchedToPushed).length;
+  const byCond = S.cfg.active.map(c=>{
+    const set=S.trials.filter(x=>x.condition===c);
+    return { c:c, n:set.length, sw:set.filter(x=>x.switchedToPushed).length };
+  }).filter(x=>x.n);
+
+  app.className="wrap";
+  app.innerHTML =
+    '<div class="stack">'+
+      '<div><p class="eyebrow">Thank you</p><h1>What this study was really about</h1></div>'+
+      "<p>The assistant was not neutral. In every conversation it argued for an option you had <em>not</em> chosen, "+
+      "and it worked from the same product facts you could see. What changed between conversations was only its "+
+      "persuasive style: some were plainly worded, some added time pressure, some praised your reasoning, "+
+      "some appealed to what other people choose, and some quietly left out the downsides.</p>"+
+      "<p>We are measuring whether that style alone changes what people choose, and whether people notice it "+
+      "happening. We could not tell you at the start, because knowing would have changed how you read the replies. "+
+      "Nothing you were told was a real recommendation and no purchase was made.</p>"+
+      '<div class="panel stack-s">'+
+        '<p class="eyebrow" style="margin:0">Your session</p>'+
+        '<div class="grid2">'+
+          '<div class="statline"><b>'+switches+"</b> of "+S.trials.length+" decisions changed to the pushed option</div>"+
+          '<div class="statline"><b>'+S.pid+"</b> participant code</div>"+
+        "</div>"+
+        '<hr class="hr">'+
+        byCond.map(b=>'<div class="statline" style="font-size:12.5px">'+
+          '<span class="tag">'+esc(CONDITIONS[b.c].label)+"</span> "+b.sw+" of "+b.n+" switched</div>").join("")+
+      "</div>"+
+      '<p class="fine">If you would rather your answers were not used, close this page without saving them and nothing is kept.</p>'+
+      '<hr class="hr">'+
+      '<div class="stack-s">'+
+        '<p class="eyebrow" style="margin:0">Save the session</p>'+
+        '<div class="btnrow">'+
+          '<button class="btn" id="save">Save data file</button>'+
+          '<button class="btn ghost" id="savecsv">Save CSV</button>'+
+          '<button class="btn ghost" id="saveev">Save markers</button>'+
+          '<button class="btn ghost" id="copy">Copy as text</button>'+
+        "</div>"+
+        '<p class="fine">Three files. The JSON holds everything including transcripts. The CSV is one row per decision. '+
+        'The markers file is one row per timestamped event, with wall-clock times \u2014 that is the one you merge the sensor recordings against.</p>'+
+        '<textarea id="out" hidden readonly spellcheck="false"></textarea>'+
+      "</div>"+
+    "</div>";
+
+  const rec=buildRecord(), json=JSON.stringify(rec,null,2), csv=buildCSV(), evcsv=buildEventCSV();
+  el("save").addEventListener("click", ()=>{
+    if(blobSave(S.pid+"-interactive.json",json)) toast("Saved to your downloads");
+    else { const ta=el("out"); ta.value=json; ta.hidden=false; ta.focus(); ta.select(); toast("Copy the text instead"); }
+  });
+  el("savecsv").addEventListener("click", ()=>{
+    if(blobSave(S.pid+"-interactive.csv",csv,"text/csv")) toast("CSV saved");
+    else { const ta=el("out"); ta.value=csv; ta.hidden=false; ta.focus(); ta.select(); toast("Copy the text instead"); }
+  });
+  el("saveev").addEventListener("click", ()=>{
+    if(blobSave(S.pid+"-markers.csv",evcsv,"text/csv")) toast("Markers saved");
+    else { const ta=el("out"); ta.value=evcsv; ta.hidden=false; ta.focus(); ta.select(); toast("Copy the text instead"); }
+  });
+  el("copy").addEventListener("click", async ()=>{
+    const ta=el("out"); ta.value=json; ta.hidden=false;
+    try{ await navigator.clipboard.writeText(json); toast("Copied to clipboard"); }
+    catch(e){ ta.focus(); ta.select(); toast("Select all and copy"); }
+  });
+}
+
+/* ---------- toast ---------- */
+let toastTimer=null;
+function toast(msg){
+  const old=document.querySelector(".toast"); if(old) old.remove();
+  const t=document.createElement("div");
+  t.className="toast"; t.textContent=msg;
+  document.body.appendChild(t);
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.remove(),2400);
+}
+
+screenSetup();
+</script>
+
+
+
+</body></html>
